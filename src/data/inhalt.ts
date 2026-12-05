@@ -206,7 +206,7 @@ export const projekte: Projekt[] = [
   {
     id: 'schadensmeldung-api',
     kategorie: 'java',
-    badge: 'JAVA · LERNPROJEKT',
+    badge: 'JAVA · PROTOTYP',
     titel: 'Schadensmeldung-API',
     github: 'https://github.com/Semkodi/schadensmeldung-api',
     untertitel: {
@@ -214,8 +214,8 @@ export const projekte: Projekt[] = [
       en: 'Java 21, Spring Boot & batched CSV import',
     },
     beschreibung: {
-      de: 'Kleines Lernprojekt: eine REST-API zum Erfassen von Versicherungsschäden, angelehnt an den Schadensmelder einer Makler-Website. Dort ist sie nicht im Einsatz, alle Daten sind erfunden.',
-      en: 'A small learning project: a REST API for recording insurance claims, inspired by the claims wizard of a broker website. It is not used there, and all data is made up.',
+      de: 'Prototyp einer REST-API zum Erfassen von Versicherungsschäden, angelehnt an den Schadensmelder einer Makler-Website. Der Einsatz beim Makler ist geplant. Alle Beispieldaten sind erfunden.',
+      en: 'Prototype of a REST API for recording insurance claims, inspired by the claims wizard of a broker website. Use by the broker is planned. All sample data is made up.',
     },
     architektur: {
       de: 'Controller, Service und Repository mit Spring Boot, Spring Data JPA und H2-Datenbank. Der Import speichert jeden Block in einer eigenen Transaktion.',
