@@ -16,36 +16,36 @@ interface BlueprintSchicht {
 const SCHICHTEN: BlueprintSchicht[] = [
   {
     id: 'layer-security',
-    titel: { de: '01. Schnittstellen & Sicherheit', en: '01. APIs & Security' },
+    titel: { de: '01. Schnittstellen & Rollen', en: '01. Interfaces & Roles' },
     icon: ShieldCheck,
     beschreibung: {
-      de: 'Sichere REST-Schnittstellen, damit Oberfläche und Server zuverlässig Daten austauschen und Zugriffe geschützt bleiben.',
-      en: 'Secure REST APIs for reliable data exchange between frontend and backend with protected access.',
+      de: 'Wie Daten zwischen Systemen fließen: Importe, Mappings und Rollen, die den Zugriff regeln.',
+      en: 'How data moves between systems: imports, mappings and roles that control access.',
     },
     farbcode: '#ff9a3c',
-    tags: ['REST APIs', 'Sichere Endpunkte', 'JSON', 'HTTPS'],
+    tags: ['Importe', 'Mappings', 'Rollen', 'JSON'],
   },
   {
     id: 'layer-db',
     titel: { de: '02. Datenbank & Datensätze', en: '02. Database & Data Records' },
     icon: Database,
     beschreibung: {
-      de: 'PostgreSQL mit sauberen Tabellenstrukturen für Kunden, Verträge und Schadensmeldungen, damit jeder Datensatz sicher gespeichert ist.',
-      en: 'PostgreSQL with clean table schemas for clients, policies and claims ensuring dependable storage.',
+      de: 'Tabellen, Beziehungen und SQL-Abfragen mit MariaDB und PostgreSQL.',
+      en: 'Tables, relations and SQL queries with MariaDB and PostgreSQL.',
     },
     farbcode: '#d4a373',
-    tags: ['PostgreSQL', 'Tabellen & Relationen', 'SQL', 'Datensicherheit'],
+    tags: ['MariaDB', 'PostgreSQL', 'SQL', 'Relationen'],
   },
   {
     id: 'layer-services',
-    titel: { de: '03. Java & Backend-Logik', en: '03. Java & Business Logic' },
+    titel: { de: '03. Logik: Mendix & Java', en: '03. Logic: Mendix & Java' },
     icon: Cpu,
     beschreibung: {
-      de: 'Das Rechenzentrum im Hintergrund: Tarifberechnungen, Validierungen und Geschäftsregeln programmiert in Java mit Spring Boot.',
-      en: 'The backend calculation engine: premium calculations, validations and business rules built in Java and Spring Boot.',
+      de: 'Abläufe in Mendix Microflows, ergänzt um Java Actions. Java beherrsche ich auf Grundlagenniveau.',
+      en: 'Processes in Mendix microflows, extended with Java actions. My Java skills are at a basic level.',
     },
     farbcode: '#ffb066',
-    tags: ['Java 21', 'Spring Boot 3', 'Geschäftslogik', 'Validierung'],
+    tags: ['Microflows', 'Java Actions', 'Java (Grundlagen)', 'Validierung'],
   },
   {
     id: 'layer-ui',
@@ -167,7 +167,7 @@ export const ArchitekturBlueprint: React.FC = () => {
                   fontFamily="monospace"
                   fontWeight="bold"
                 >
-                  01 // REST-SCHNITTSTELLEN & SCHUTZ
+                  01 // SCHNITTSTELLEN & ROLLEN
                 </text>
               </g>
 
@@ -197,11 +197,11 @@ export const ArchitekturBlueprint: React.FC = () => {
                   fontFamily="monospace"
                   fontWeight="bold"
                 >
-                  02 // POSTGRESQL DATENBANK & TABELLEN
+                  02 // DATENBANK & TABELLEN
                 </text>
               </g>
 
-              {/* SCHICHT 3: Java 21 & Spring Boot Logik */}
+              {/* SCHICHT 3: Logik (Mendix & Java) */}
               <g
                 className="cursor-pointer transition-all duration-300"
                 onClick={() => waehleSchicht(2)}
@@ -225,7 +225,7 @@ export const ArchitekturBlueprint: React.FC = () => {
                   fontFamily="monospace"
                   fontWeight="bold"
                 >
-                  03 // JAVA 21 & SPRING BOOT LOGIK
+                  03 // LOGIK: MENDIX & JAVA
                 </text>
               </g>
 

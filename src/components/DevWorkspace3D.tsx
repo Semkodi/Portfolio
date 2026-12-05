@@ -9,7 +9,7 @@ export interface StageCameraConfig {
 
 export const STAGES: StageCameraConfig[] = [
   {
-    label: '01 / FULLSTACK WORKSPACE',
+    label: '01 / WORKSPACE',
     tag: 'OVERVIEW_CORE',
   },
   {
@@ -17,8 +17,8 @@ export const STAGES: StageCameraConfig[] = [
     tag: 'FRONTEND_ENGINE',
   },
   {
-    label: '03 / JAVA 21 & SPRING BOOT 3',
-    tag: 'BACKEND_CLUSTER',
+    label: '03 / JAVA & DATENIMPORT',
+    tag: 'JAVA_BASICS',
   },
   {
     label: '04 / SIMPLY-SWITCH PROJEKT',
@@ -238,18 +238,18 @@ export const DevWorkspace3D: React.FC<DevWorkspace3DProps> = ({ aktiveStufe, onH
     // 6. Die 5 echten Code-Fenster auf dem Orbit (Radius = 3.4)
     const radius = 3.5;
     const kartenDaten = [
-      // 0: Fullstack Monolith
+      // 0: Überblick
       {
         titel: 'ArchitectureEngine.ts',
-        tag: 'FULLSTACK_CORE',
+        tag: 'OVERVIEW',
         code: [
           { text: "import { createSystem } from '@core';", farbe: '#ff9a3c' },
-          { text: 'export const FullstackEngine = {', farbe: '#f5ebe0' },
+          { text: 'export const Profil = {', farbe: '#f5ebe0' },
           { text: '  frontend: "React 19 + TypeScript",', farbe: '#8abeb7' },
-          { text: '  backend:  "Java 21 + Spring Boot",', farbe: '#ffb066' },
-          { text: '  database: "PostgreSQL (SQL / ACID)",', farbe: '#d4a373' },
+          { text: '  lowcode:  "Mendix",', farbe: '#ffb066' },
+          { text: '  java:     "Grundkenntnisse",', farbe: '#d4a373' },
           { text: '  styling:  "Tailwind CSS + UI",', farbe: '#8abeb7' },
-          { text: '  status:   "READY // JUNIOR ENGR",', farbe: '#27c93f' },
+          { text: '  ab:       "02/2027",', farbe: '#27c93f' },
           { text: '};', farbe: '#f5ebe0' },
         ],
       },
@@ -270,20 +270,17 @@ export const DevWorkspace3D: React.FC<DevWorkspace3DProps> = ({ aktiveStufe, onH
           { text: '};', farbe: '#f5ebe0' },
         ],
       },
-      // 2: Java 21 / Spring Boot
+      // 2: Java: Import in Blöcken (vereinfachtes Beispiel)
       {
-        titel: 'VersicherungsService.java',
-        tag: 'JAVA_21 / SPRING_3',
+        titel: 'BlockImport.java',
+        tag: 'JAVA / BEISPIEL',
         code: [
-          { text: '@Service', farbe: '#ff9a3c' },
-          { text: '@Transactional(readOnly = true)', farbe: '#ff9a3c' },
-          { text: 'public class VersicherungsService {', farbe: '#f5ebe0' },
-          { text: '  private final TarifRepo repository;', farbe: '#d4a373' },
-          { text: '  public TarifDto berechne(KundeDto k) {', farbe: '#f5ebe0' },
-          { text: '    var entity = repository.findById(k.id())', farbe: '#ffb066' },
-          { text: '      .orElseThrow(NotFoundException::new);', farbe: '#ffb066' },
-          { text: '    return mapper.toDto(entity);', farbe: '#8abeb7' },
-          { text: '  }', farbe: '#f5ebe0' },
+          { text: '// Vereinfachtes Beispiel', farbe: '#757f86' },
+          { text: 'int groesse = 500;', farbe: '#ff9a3c' },
+          { text: 'for (int i = 0; i < liste.size(); i += groesse) {', farbe: '#f5ebe0' },
+          { text: '  int ende = Math.min(i + groesse, liste.size());', farbe: '#d4a373' },
+          { text: '  var block = liste.subList(i, ende);', farbe: '#ffb066' },
+          { text: '  speichereInTransaktion(block);', farbe: '#8abeb7' },
           { text: '}', farbe: '#f5ebe0' },
         ],
       },
@@ -296,7 +293,7 @@ export const DevWorkspace3D: React.FC<DevWorkspace3DProps> = ({ aktiveStufe, onH
           { text: 'export const SimplySwitch = {', farbe: '#f5ebe0' },
           { text: '  url: "https://simply-switch.de",', farbe: '#ff9a3c' },
           { text: '  funnel: "Multi-Step Wizard",', farbe: '#8abeb7' },
-          { text: '  conversionRate: "+34.8% Opt.",', farbe: '#27c93f' },
+          { text: '  frontend: "React + TypeScript",', farbe: '#27c93f' },
           { text: '  architecture: "Component-Driven",', farbe: '#d4a373' },
           { text: '  delivery: "Shipped & Live",', farbe: '#27c93f' },
           { text: '};', farbe: '#f5ebe0' },
@@ -311,9 +308,9 @@ export const DevWorkspace3D: React.FC<DevWorkspace3DProps> = ({ aktiveStufe, onH
           { text: '✔ Working tree clean (branch: main)', farbe: '#27c93f' },
           { text: '$ npm run build', farbe: '#ff9a3c' },
           { text: '✔ Vite bundle ready [0 errors]', farbe: '#27c93f' },
-          { text: '$ psql -U semir -d isyplus', farbe: '#ff9a3c' },
-          { text: 'isyplus=# SELECT version(); -- PostgreSQL', farbe: '#8abeb7' },
-          { text: 'Ready for Junior Fullstack role // 2026', farbe: '#ffb066' },
+          { text: '$ echo $STATUS', farbe: '#ff9a3c' },
+          { text: 'Umschulung FIAE, IHK 01/2027', farbe: '#8abeb7' },
+          { text: 'Verfügbar ab 1. Februar 2027', farbe: '#ffb066' },
         ],
       },
     ];

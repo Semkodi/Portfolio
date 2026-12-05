@@ -62,7 +62,7 @@ export const Terminal: React.FC = () => {
           <div className="space-y-1 text-text-2">
             <div>Verfügbare Befehle:</div>
             <div>• <span className="text-signal font-bold">whoami</span> — Persönliches Profil & Standort</div>
-            <div>• <span className="text-signal font-bold">skills</span> — Kompletter Tech-Stack (Java, React, PostgreSQL)</div>
+            <div>• <span className="text-signal font-bold">skills</span> — Tech-Stack (React, Mendix, Java-Grundlagen)</div>
             <div>• <span className="text-signal font-bold">projects</span> — simply-switch & weitere Repositories</div>
             <div>• <span className="text-signal font-bold">contact</span> — Direkte Kontaktdaten & Mail</div>
             <div>• <span className="text-signal font-bold">clear</span> — Konsole leeren</div>
@@ -77,7 +77,7 @@ export const Terminal: React.FC = () => {
           <div className="space-y-1">
             <div className="text-signal font-bold">{profil.name}</div>
             <div className="text-text">{profil.rolle[sprache]} — {profil.standort[sprache]}</div>
-            <div className="text-text-3">Verfügbar ab sofort für Junior- & Vollzeit-Positionen im Bereich Fullstack & Backend.</div>
+            <div className="text-text-3">Verfügbar ab 1. Februar 2027 für Junior-Positionen in Vollzeit.</div>
           </div>
         ),
       };

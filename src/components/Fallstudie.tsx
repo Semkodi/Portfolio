@@ -51,7 +51,7 @@ export const Fallstudie: React.FC<FallstudieProps> = ({ projekt }) => {
       bildMobile: simplySwitchMobileHomeImg,
       pill: {
         titel: 'B2C PLATTFORM:',
-        text: 'Echter Live-Betrieb • Schnelle Ladezeiten unter 1s',
+        text: 'Online unter simply-switch.de',
       },
     },
     {
@@ -62,13 +62,13 @@ export const Fallstudie: React.FC<FallstudieProps> = ({ projekt }) => {
         de: 'Schritt für Schritt geführt: Schadensart, Details, Belege und Daten ohne Überforderung erfassen.',
         en: 'Step-by-step guidance: Claim category, details, documents and contact data without form fatigue.',
       },
-      tech: ['Multi-Step Wizard', 'Zustand State', 'Typisierte DTOs', 'Zod Schema'],
+      tech: ['Multi-Step Wizard', 'React', 'TypeScript'],
       badge: 'MODUL 02 // 4-SCHRITTE WIZARD',
       bildDesktop: simplySwitchWizardImg,
       bildMobile: simplySwitchMobileWizardImg,
       pill: {
         titel: 'WIZARD-ENGINE:',
-        text: 'Schritt 1 von 4 • 25% erledigt • Persistenter State',
+        text: 'Schritt 1 von 4 • 25% erledigt • Geführte Eingabe',
       },
     },
     {
@@ -79,7 +79,7 @@ export const Fallstudie: React.FC<FallstudieProps> = ({ projekt }) => {
         de: 'Unfallfotos, Rechnungen und Berichte per Drag & Drop hochladen (mit Validierung bis 10 MB).',
         en: 'Upload damage photos, invoices and reports via drag & drop (validated up to 10 MB).',
       },
-      tech: ['Drag & Drop API', 'File Validation', 'PostgreSQL DB', 'SSL/TLS'],
+      tech: ['Drag & Drop', 'Datei-Prüfung'],
       badge: 'MODUL 03 // BELEG-UPLOAD',
       bildDesktop: simplySwitchUploadImg,
       bildMobile: simplySwitchMobileUploadImg,
@@ -253,7 +253,7 @@ export const Fallstudie: React.FC<FallstudieProps> = ({ projekt }) => {
         <div className="lg:col-span-5 space-y-6">
           <div>
             <span className="font-mono-code text-[11px] tracking-[0.2em] uppercase text-text-3">
-              KUNDENPROJEKT // FULLSTACK DELIVERY
+              KUNDENPROJEKT // WEB
             </span>
             <h3 className="mt-2 text-3xl font-bold tracking-tight text-text sm:text-4xl">
               simply switch
@@ -338,8 +338,8 @@ export const Fallstudie: React.FC<FallstudieProps> = ({ projekt }) => {
               <span className="font-mono-code text-[10px] uppercase text-text-3">Responsive</span>
             </div>
             <div className="rounded border border-linie bg-raum/50 p-3 text-center">
-              <span className="block text-xl font-bold text-signal">&lt; 0.9s</span>
-              <span className="font-mono-code text-[10px] uppercase text-text-3">Ladezeit</span>
+              <span className="block text-xl font-bold text-signal">React</span>
+              <span className="font-mono-code text-[10px] uppercase text-text-3">Frontend</span>
             </div>
             <div className="rounded border border-linie bg-raum/50 p-3 text-center">
               <span className="block text-xl font-bold text-signal">Live</span>

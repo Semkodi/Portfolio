@@ -12,8 +12,8 @@ export const profil = {
   name: 'Semir Borogovac',
   initialen: 'SB',
   rolle: {
-    de: 'Fachinformatiker für Anwendungsentwicklung',
-    en: 'Application Developer',
+    de: 'Angehender Fachinformatiker für Anwendungsentwicklung',
+    en: 'Application developer in training',
   } as LS,
   standort: {
     de: 'Limburg an der Lahn, Hessen',
@@ -49,22 +49,22 @@ export const hero = {
   zeile2: { de: 'Anwendungen läuft', en: 'applications is' } as LS,
   zeile3: { de: 'gerade produktiv.', en: 'live in production.' } as LS,
   rollen: {
-    de: ['Java & Spring Boot', 'Mendix Low-Code', 'React & TypeScript', 'REST-APIs & SQL'],
-    en: ['Java & Spring Boot', 'Mendix Low-Code', 'React & TypeScript', 'REST APIs & SQL'],
+    de: ['React & TypeScript', 'Mendix Low-Code', 'Java-Grundlagen', 'SQL'],
+    en: ['React & TypeScript', 'Mendix Low-Code', 'Java basics', 'SQL'],
   } as LA,
   intro: {
-    de: 'Backend mit Java und Spring Boot, Enterprise-Low-Code mit Mendix, Oberflächen mit React und TypeScript. Gelernt in der Umschulung, geprüft an echten Projekten.',
-    en: 'Backend with Java and Spring Boot, enterprise low-code with Mendix, interfaces with React and TypeScript. Learned in retraining, proven on real projects.',
+    de: 'Oberflächen mit React und TypeScript, Low-Code mit Mendix und Grundkenntnisse in Java. Gelernt in der Umschulung und in eigenen Projekten.',
+    en: 'Interfaces with React and TypeScript, low-code with Mendix and basic Java skills. Learned in retraining and in my own projects.',
   } as LS,
   ctaProjekte: { de: 'Arbeiten ansehen', en: 'View work' } as LS,
   ctaKontakt: { de: 'Kontakt aufnehmen', en: 'Get in touch' } as LS,
 };
 
 export const kennzahlen: { wert: string; label: LS }[] = [
-  { wert: 'Java 21', label: { de: 'Backend & Spring Boot', en: 'Backend & Spring Boot' } },
+  { wert: 'Java', label: { de: 'Grundkenntnisse', en: 'Basic skills' } },
   { wert: 'Mendix', label: { de: 'Enterprise Low-Code', en: 'Enterprise low-code' } },
   { wert: 'React 18', label: { de: 'TypeScript & Tailwind', en: 'TypeScript & Tailwind' } },
-  { wert: 'PostgreSQL', label: { de: 'Datenmodellierung & SQL', en: 'Data modelling & SQL' } },
+  { wert: 'SQL', label: { de: 'MariaDB & PostgreSQL', en: 'MariaDB & PostgreSQL' } },
 ];
 
 export const ueberMich = {
@@ -126,7 +126,7 @@ export const skillGruppen: {
     farbe: '#e0a35c',
     items: [
       { name: 'Java (OOP Grundlagen)', info: { de: 'Solide Grundlagen objektorientierter Programmierung: Klassen, Vererbung, Methoden.', en: 'Solid OOP fundamentals: classes, inheritance, methods.' } },
-      { name: 'Spring Boot (Grundlagen)', info: { de: 'Erste Backend-Services, Controller-Aufbau und Strukturierung von REST-Endpunkten.', en: 'Backend service structuring and REST endpoint wiring.' } },
+      { name: 'Java Actions in Mendix', info: { de: 'Im Praktikum nach vorhandenem Muster für blockweise Datenimporte angepasst.', en: 'Adapted from an existing pattern for batched data imports during my internship.' } },
       { name: 'REST-APIs', info: { de: 'Verständnis für HTTP-Methoden, Status-Codes und JSON-Datenaustausch.', en: 'Core understanding of HTTP verbs, status codes and JSON payloads.' } }
     ]
   },
@@ -134,7 +134,7 @@ export const skillGruppen: {
     kategorie: { de: 'Datenbanken & Enterprise Tools', en: 'Databases & Enterprise Tools' },
     farbe: '#d47b52',
     items: [
-      { name: 'PostgreSQL & SQL', info: { de: 'Relationale Tabellen anlegen, Primär- und Fremdschlüssel sowie SQL-Abfragen.', en: 'Relational schemas, keys and SQL queries.' } },
+      { name: 'SQL (MariaDB & PostgreSQL)', info: { de: 'Relationale Tabellen anlegen, Primär- und Fremdschlüssel sowie SQL-Abfragen.', en: 'Relational schemas, keys and SQL queries.' } },
       { name: 'Mendix Studio Pro', info: { de: 'Visuelle Datenmodellierung, Microflow-Logik und Rollenberechtigungen im Ausbildungsbetrieb.', en: 'Visual data modeling, microflow workflows and security roles.' } },
       { name: 'Agiles Arbeiten (Scrum / Kanban)', info: { de: 'Arbeiten mit Tickets, Sprints und strukturierter Aufgabenverteilung im Entwickler-Alltag.', en: 'Working with backlog tickets and structured sprints.' } }
     ]
@@ -169,34 +169,34 @@ export const projekte: Projekt[] = [
     titel: 'Simply Switch',
     live: 'https://simply-switch.de',
     github: 'https://github.com/Semkodi/versicherung',
-    bild: '/projekte/simply-switch.png',
+    bild: 'projekte/simply-switch.png',
     untertitel: {
       de: 'Fintech-Plattform für einen freien Versicherungsmakler',
       en: 'Fintech platform for an independent insurance broker',
     },
     beschreibung: {
-      de: 'Produktiv im Einsatz: B2C-Fintech- und Maklerplattform für den Versicherungsmakler Sven Kegler. Getrennte Beratungsstrecken für Privatkunden, Beamte und Gewerbe, interaktiver Tarifrechner, geführter 4-Schritte-Schadensmelder mit Client-Bildkomprimierung und Simplr-Kundenportal-Anbindung.',
-      en: 'In active production: B2C fintech and broker platform for independent broker Sven Kegler. Dedicated advisory journeys for private clients, civil servants and business clients, interactive quote calculator, 4-step claims wizard with client-side image compression and Simplr portal integration.',
+      de: 'Produktiv im Einsatz: B2C-Fintech- und Maklerplattform für einen freien Versicherungsmakler. Getrennte Beratungsstrecken für Privatkunden, Beamte und Gewerbe, interaktiver Tarifrechner, geführter 4-Schritte-Schadensmelder mit Client-Bildkomprimierung und Simplr-Kundenportal-Anbindung.',
+      en: 'In active production: B2C fintech and broker platform for an independent insurance broker. Dedicated advisory journeys for private clients, civil servants and business clients, interactive quote calculator, 4-step claims wizard with client-side image compression and Simplr portal integration.',
     },
     architektur: {
-      de: 'React 19 mit Vite und Tailwind CSS. Multipage-Routing, reaktive State-Machines für die Rechnerstrecken, barrierefreie Formulare nach WCAG 2.1 AA und PHP-Mailservice mit Spamschutz.',
-      en: 'React 19 with Vite and Tailwind CSS. Multipage routing, reactive state machines for calculation funnels, accessible WCAG 2.1 AA forms and secure PHP mailer service with honeypot protection.',
+      de: 'React 19 mit Vite und Tailwind CSS. Multipage-Routing, geführte Rechnerstrecken, Formulare und PHP-Mailservice mit Spamschutz.',
+      en: 'React 19 with Vite and Tailwind CSS. Multipage routing, guided calculation funnels, forms and a PHP mailer service with honeypot protection.',
     },
     highlights: {
       de: [
         '4-Schritte-Schadensmelder mit Client-seitiger Bildkomprimierung',
         'Interaktiver Bedarfs- und Tarifrechner mit Live-Ersparnis',
-        'Vollständig barrierefrei nach WCAG 2.1 AA & Mobile-First optimiert',
+        'Mobile-First aufgebaut',
         'Simplr-Kundenportal und sichere Terminanfrage-Integration',
       ],
       en: [
         '4-step claims wizard with client-side image compression',
         'Interactive coverage & rate calculator with instant savings',
-        'Fully WCAG 2.1 AA accessible and mobile-first optimized',
+        'Built mobile-first',
         'Simplr customer portal and appointment booking integration',
       ],
     },
-    tags: ['React 19', 'TypeScript', 'Tailwind CSS', 'Vite', 'A11y WCAG 2.1', 'Zustand'],
+    tags: ['React 19', 'TypeScript', 'Tailwind CSS', 'Vite', 'React Router'],
     farbe: '#ff9a3c',
     kennzahlen: [
       { wert: 9, label: { de: 'Routen', en: 'Routes' } },
@@ -207,31 +207,31 @@ export const projekte: Projekt[] = [
     id: 'mendix-thm',
     kategorie: 'lowcode',
     badge: 'ENTERPRISE LOW-CODE',
-    titel: 'Mendix THM Enterprise Platform',
+    titel: 'Mendix-Praktikum an der THM',
     untertitel: {
-      de: 'Domain Models, Microflows, 12 Tickets & Rollenkonzept',
+      de: 'Datenmodelle, Microflows, 12 Tickets & Rollenkonzept',
       en: 'Domain models, microflows, 12 tickets & permissions',
     },
     beschreibung: {
-      de: 'Umfangreiche Hochschul- und Unternehmensanwendung zur Digitalisierung und Prozessautomatisierung an der THM Wetzlar (Isy-Suite). Erfolgreicher Abschluss von 12 Feature-Tickets im Produktivsystem rund um Studienbewerber, EIEM-Praktikumsplätze und intuitive Benutzeroberflächen.',
-      en: 'Extensive higher-education enterprise application digitising student operations at THM Wetzlar (Isy-Suite). Successfully completed 12 production feature tickets covering student applicants, EIEM internships, and intuitive interfaces.',
+      de: 'Betriebspraktikum an der THM Wetzlar: Arbeit mit Mendix an internen Anwendungen für die Hochschulverwaltung. Dort habe ich 12 Tickets abgeschlossen, unter anderem für Datenmodelle, Auswertungen und Oberflächen.',
+      en: 'Internship at THM Wetzlar: Mendix work on internal university administration applications. I completed 12 tickets covering data models, reports and interfaces.',
     },
     architektur: {
-      de: 'Strukturiertes Mendix Domain Model mit Validierungsregeln, Microflows & Nanoflows für komplexe Geschäftslogiken, feingliedrige Sicherheitsrollen und bidirektionaler Datenaustausch mit PostgreSQL-Datenbanken.',
-      en: 'Structured Mendix domain models with validation rules, microflows & nanoflows for business logic, granular security roles and bidirectional PostgreSQL database persistence.',
+      de: 'Mendix Domain Model, Microflows und Nanoflows, Sicherheitsrollen, Import-Mappings und angepasste Java Actions.',
+      en: 'Mendix domain model, microflows and nanoflows, security roles, import mappings and adapted Java actions.',
     },
     highlights: {
       de: [
-        '12 Feature-Tickets im Produktivbetrieb der THM eigenständig umgesetzt',
-        'Domain-Modelle für Studienbewerber und EIEM-Praktikumsverwaltung',
-        'Feingliedriges Rechte- und Sicherheitskonzept mit Nutzerrollen',
-        'Mitarbeit an Modulen wie IsyStarterSolution, IsyEvent und Datenbereinigung',
+        '12 Tickets im THM-Projekt abgeschlossen',
+        'Datenmodelle, Auswertungen und Oberflächen zur Verwaltung von Praktikumsplätzen',
+        'Sicherheitsrollen und Berechtigungen',
+        'Java Actions für blockweise Datenimporte angepasst',
       ],
       en: [
-        '12 feature tickets independently delivered in THM production system',
-        'Domain models for student applicants and EIEM internship placement',
-        'Granular role-based security concepts and user permissions',
-        'Contributed to core modules including IsyStarterSolution, IsyEvent and data hygiene',
+        '12 tickets completed in the THM project',
+        'Data models, reports and interfaces for managing internship places',
+        'Security roles and permissions',
+        'Adapted Java actions for batched data imports',
       ],
     },
     tags: ['Mendix Studio Pro', '12 Tickets', 'Microflows', 'Domain Models', 'PostgreSQL', 'THM Wetzlar'],
@@ -314,15 +314,15 @@ export const projekte: Projekt[] = [
     kategorie: 'web',
     badge: 'INTERAKTIV · OPEN SOURCE',
     titel: 'Dieses Portfolio',
-    live: 'https://semirborogovac.de',
+    live: 'https://semkodi.github.io/Portfolio/',
     github: 'https://github.com/Semkodi/Portfolio',
     untertitel: {
       de: 'React 18, Three.js 3D-Engine, Audio & CLI-Terminal',
       en: 'React 18, Three.js 3D Engine, Audio & CLI Terminal',
     },
     beschreibung: {
-      de: 'Industrielles Kontrollraum-Portfolio zur interaktiven Präsentation von Architektur, Clean Code und Fullstack-Kompetenz. Ausgestattet mit interaktiver Three.js 3D-Code-Engine, reaktivem Sound-System via Web Audio API, interaktivem Terminal und voller Zweisprachigkeit (DE/EN).',
-      en: 'Industrial control-room developer portfolio showcasing system architecture, clean code and fullstack engineering. Powered by an interactive Three.js 3D engine, Web Audio API sound effects, an interactive CLI terminal and full DE/EN localization.',
+      de: 'Industrielles Kontrollraum-Portfolio zur interaktiven Präsentation meiner Projekte. Ausgestattet mit interaktiver Three.js 3D-Code-Engine, reaktivem Sound-System via Web Audio API, interaktivem Terminal und voller Zweisprachigkeit (DE/EN).',
+      en: 'Industrial control-room developer portfolio presenting my projects. Powered by an interactive Three.js 3D engine, Web Audio API sound effects, an interactive CLI terminal and full DE/EN localization.',
     },
     architektur: {
       de: 'React 18 & TypeScript mit Vite, Tailwind CSS und Framer Motion. Direkte Three.js Canvas-Steuerung synchron zum Scroll-Fortschritt, Matter.js Physik-Effekte, IntersectionObserver-Navigation und null externe CDN-Abhängigkeiten.',
@@ -333,13 +333,13 @@ export const projekte: Projekt[] = [
         'Three.js 3D-Workspace mit scroll-synchronisierten Perspektivwechseln',
         'Interaktives CLI-Terminal mit dynamischer Befehlsauswertung',
         'Subtiles Audio-Feedback-System über native Web Audio API',
-        'A11y-Audit 95+ und performante 60-FPS-Scrollmechanik',
+        'Zweisprachig auf Deutsch und Englisch',
       ],
       en: [
         'Three.js 3D workspace with scroll-synchronized perspective shifts',
         'Interactive CLI terminal with dynamic command parsing and execution',
         'Subtle audio feedback powered by native Web Audio API synthesis',
-        'A11y audit score 95+ and smooth 60 FPS scroll performance',
+        'Bilingual in German and English',
       ],
     },
     tags: ['React 18', 'TypeScript', 'Three.js 3D', 'Web Audio API', 'Tailwind CSS', 'Framer Motion'],
@@ -369,20 +369,20 @@ export const werdegang: Station[] = [
     },
     badge: { de: 'IHK-Abschluss 01/2027', en: 'IHK Degree 01/2027' },
     beschreibung: {
-      de: 'Fundierte Ausbildung zum Fachinformatiker für Anwendungsentwicklung. Schwerpunkt auf Mendix Low-Code-Entwicklung an der THM Wetzlar, moderne Single-Page-Apps mit React & TypeScript sowie objektorientierte Backend-Services mit Java & Spring Boot.',
-      en: 'In-depth software engineering qualification. Focus on Mendix enterprise development at THM Wetzlar, modern React & TypeScript applications, and object-oriented backend services with Java & Spring Boot.',
+      de: 'Fundierte Ausbildung zum Fachinformatiker für Anwendungsentwicklung. Schwerpunkt auf Mendix Low-Code-Entwicklung an der THM Wetzlar, moderne Single-Page-Apps mit React & TypeScript sowie Grundlagen der objektorientierten Programmierung mit Java.',
+      en: 'In-depth software engineering qualification. Focus on Mendix enterprise development at THM Wetzlar, modern React & TypeScript applications, and object-oriented programming basics with Java.',
     },
     punkte: {
       de: [
         'Mendix-Entwicklung: Domain-Modelle, Microflows, Nanoflows & Sicherheitsrollen',
-        '12 abgeschlossene Tickets im THM-Projekt (Studienbewerber, EIEM-Praktikumsplätze)',
-        'Mitarbeit an Mendix-Projekten im Isy-Suite-Umfeld (u. a. IsyStarterSolution, IsyEvent)',
-        'Produktive Web-Entwicklung: simply-switch.de (React, TS) & interaktives Portfolio',
+        '12 abgeschlossene Tickets im THM-Projekt',
+        'Java Actions in Mendix für blockweise Datenimporte angepasst',
+        'Eigene Web-Entwicklung: simply-switch.de (React, TS) & interaktives Portfolio',
       ],
       en: [
         'Mendix development: domain models, microflows, nanoflows & security roles',
-        '12 completed tickets in THM platform (student applicants, internship portals)',
-        'Enterprise Mendix projects in Isy-Suite ecosystem (IsyStarterSolution, IsyEvent)',
+        '12 completed tickets in the THM project',
+        'Adapted Java actions in Mendix for batched data imports',
         'Shipped web applications: simply-switch.de (React, TS) & interactive portfolio',
       ],
     },
@@ -458,15 +458,15 @@ export const kontakt = {
   formName: { de: 'Dein Name', en: 'Your name' } as LS,
   formEmail: { de: 'Deine E-Mail', en: 'Your email' } as LS,
   formNachricht: { de: 'Deine Nachricht', en: 'Your message' } as LS,
-  formSenden: { de: 'Nachricht senden', en: 'Send message' } as LS,
+  formSenden: { de: 'E-Mail öffnen', en: 'Open email' } as LS,
   kopiert: { de: 'E-Mail kopiert', en: 'Email copied' } as LS,
   emailKopieren: { de: 'E-Mail kopieren', en: 'Copy email' } as LS,
   ortszeit: { de: 'Ortszeit', en: 'Local time' } as LS,
   clientGeoeffnet: { de: 'E-Mail-Programm geöffnet.', en: 'Email client opened.' } as LS,
   sendetStatus: { de: 'Wird gesendet...', en: 'Sending message...' } as LS,
   gesendetErfolg: {
-    de: 'Danke für die Kontaktaufnahme! Deine Nachricht wurde versendet und eine Bestätigung ist per E-Mail unterwegs.',
-    en: 'Thank you for reaching out! Your message was sent and a confirmation email is on its way.',
+    de: 'Dein E-Mail-Programm wurde geöffnet. Bitte sende die Nachricht dort ab.',
+    en: 'Your email client has been opened. Please send the message there.',
   } as LS,
   fehlerStatus: {
     de: 'Fehler beim Senden. Bitte schreib mir direkt an borogovacsemir@gmail.com',

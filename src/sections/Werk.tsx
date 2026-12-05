@@ -231,7 +231,7 @@ export const Werk: React.FC = () => {
                             </div>
 
                             <div className="mt-6 pt-4 border-t border-linie/40 flex items-center justify-between text-text-3 font-mono-code text-[10px] sm:text-[11px]">
-                              <span>{sprache === 'de' ? 'VERIFIZIERT & DOKUMENTIERT' : 'VERIFIED & TESTED'}</span>
+                              <span>{sprache === 'de' ? 'PROJEKTDETAILS' : 'PROJECT DETAILS'}</span>
                               <span className="text-signal font-semibold">STATUS // BEREIT</span>
                             </div>
                           </div>

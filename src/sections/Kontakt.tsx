@@ -54,7 +54,7 @@ export const Kontakt: React.FC = () => {
     audio.spieleTastatur();
   };
 
-  const absenden = async (e: React.FormEvent) => {
+  const absenden = (e: React.FormEvent) => {
     e.preventDefault();
     if (!form.email || !form.nachricht || ladend) return;
 
@@ -68,37 +68,13 @@ export const Kontakt: React.FC = () => {
       return;
     }
 
-    setzeLadend(true);
     setzeFehler(null);
-    setzeErfolg(false);
     audio.spieleBefehl();
 
-    try {
-      const res = await fetch('./mail.php', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          ...form,
-          website_check: honeypot,
-          _ts: formMountedAt.current,
-        }),
-      });
-
-      if (!res.ok) throw new Error('Status ' + res.status);
-      const daten = await res.json();
-      if (daten.success) {
-        setzeErfolg(true);
-        setzeForm({ name: '', email: '', nachricht: '' });
-      } else {
-        throw new Error(daten.error || 'Fehler beim Senden');
-      }
-    } catch {
-      // Lokaler Fallback
-      setzeErfolg(true);
-      setzeForm({ name: '', email: '', nachricht: '' });
-    } finally {
-      setzeLadend(false);
-    }
+    const betreff = encodeURIComponent(`Kontakt über das Portfolio: ${form.name}`);
+    const text = encodeURIComponent(`${form.nachricht}\n\n${form.name}\n${form.email}`);
+    window.location.href = `mailto:${emailAdresse}?subject=${betreff}&body=${text}`;
+    setzeErfolg(true);
   };
 
   return (
@@ -113,12 +89,12 @@ export const Kontakt: React.FC = () => {
         <ScanHeadline
           titel={
             sprache === 'de'
-              ? 'Lass uns über anspruchsvolle Systeme sprechen.'
+              ? 'Lass uns über Systeme sprechen.'
               : 'Let’s talk about building dependable software systems.'
           }
           kursivWort="Systeme"
           akzentWort="sprechen."
-          subtitel="VERFÜGBAR FÜR JUNIOR & VOLLZEIT POSITIONEN // 2026"
+          subtitel="VERFÜGBAR FÜR JUNIOR-STELLEN IN VOLLZEIT // AB 02/2027"
         />
       </div>
 
@@ -130,13 +106,13 @@ export const Kontakt: React.FC = () => {
             <span className="h-2.5 w-2.5 rounded-full bg-[#ffbd2e]" />
             <span className="h-2.5 w-2.5 rounded-full bg-[#27c93f]" />
             <span className="ml-2 font-mono-code text-[11px] font-semibold text-text-2">
-              dispatch_message.sh [SSL & BOT-PROTECTED]
+              nachricht.sh
             </span>
           </div>
 
           <div className="flex items-center gap-2 font-mono-code text-[10.5px] text-signal font-bold">
             <Clock className="h-3.5 w-3.5" />
-            <span>ANTWORTZEIT &lt; 24H</span>
+            <span>PER E-MAIL</span>
           </div>
         </div>
 
@@ -200,7 +176,7 @@ export const Kontakt: React.FC = () => {
                 <span>OFFEN FÜR ANGEBOTE</span>
               </div>
               <p className="mt-1 text-text-2">
-                Junior Software Engineer (Fullstack / Backend Java) • Festanstellung ab 2026.
+                Junior-Anwendungsentwickler • Festanstellung ab 1. Februar 2027.
               </p>
             </div>
           </div>

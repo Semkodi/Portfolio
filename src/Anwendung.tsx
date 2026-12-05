@@ -15,8 +15,8 @@ import Terminal from './sections/Terminal';
 import Kontakt from './sections/Kontakt';
 
 const band = [
-  'Java 21', 'Spring Boot 3', 'Spring Data JPA', 'Mendix Studio Pro', 'Microflows',
-  'React 18', 'TypeScript', 'Tailwind CSS', 'PostgreSQL', 'REST', 'Clean Code', 'Git',
+  'Java (Grundlagen)', 'MariaDB', 'Mendix Studio Pro', 'Microflows',
+  'React 18', 'TypeScript', 'Tailwind CSS', 'PostgreSQL', 'SQL', 'Git',
 ];
 
 /** Portfolio von Semir Borogovac — 2026. Design "Kontrollraum" mit Cinematic 3D Architecture Engine. */

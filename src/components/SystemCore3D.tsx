@@ -26,7 +26,7 @@ export const STAGES: StageCameraConfig[] = [
     pos: [-6.4, 3.6, 5.2],
     target: [0, 1.8, 0],
     label: '03 / ENTERPRISE BACKEND & APIS',
-    tag: 'SPRING_BOOT_CLUSTER',
+    tag: 'LOGIK',
   },
   {
     pos: [4.6, 2.4, -4.2],
@@ -208,7 +208,7 @@ export const SystemCore3D: React.FC<SystemCore3DProps> = ({ aktiveStufe, onHover
     const coreMonolith = new THREE.Mesh(coreCylinderGeo, baseMat);
     coreMonolith.position.set(0, 1.4, 0);
     coreMonolith.name = 'CORE_JVM [ENTERPRISE_ENGINE]';
-    coreMonolith.userData = { info: 'Java 21 • Spring Boot 3 Microservices • Business Logic' };
+    coreMonolith.userData = { info: 'Java (Grundlagen) • Logik' };
 
     const coreEdges = new THREE.LineSegments(
       new THREE.EdgesGeometry(coreCylinderGeo),
@@ -228,7 +228,7 @@ export const SystemCore3D: React.FC<SystemCore3DProps> = ({ aktiveStufe, onHover
       const pillar = new THREE.Mesh(pillarGeo, coreGlowMat);
       pillar.position.set(px, 1.5, pz);
       pillar.name = `SERVICE_POD_0${i + 1}`;
-      pillar.userData = { info: `Spring Service Worker #0${i + 1} • Async Queue & Event Bus` };
+      pillar.userData = { info: `Modul #0${i + 1}` };
 
       const pillarEdges = new THREE.LineSegments(
         new THREE.EdgesGeometry(pillarGeo),

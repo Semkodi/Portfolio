@@ -8,43 +8,43 @@ import { profil } from '../data/inhalt';
 
 const STAGE_CONTENT = [
   {
-    kategorie: '01 / FULLSTACK WORKSPACE',
+    kategorie: '01 / WORKSPACE',
     titel: 'Architektur, gehalten in Code und Präzision.',
     kursiv: 'Code',
     akzent: 'Präzision.',
-    untertitel: 'FULLSTACK SOFTWARE ENGINEERING // 2027',
+    untertitel: 'ANWENDUNGSENTWICKLUNG // 2027',
     beschreibung: {
-      de: 'Moderne Software-Entwicklung vom responsiven Web-Frontend in React & TypeScript bis zu soliden Backends und APIs mit Java und Spring Boot.',
-      en: 'Modern software engineering from responsive React & TypeScript frontends to solid APIs and backends with Java and Spring Boot.',
+      de: 'Responsive Web-Oberflächen mit React und TypeScript, Low-Code mit Mendix und Grundkenntnisse in Java.',
+      en: 'Responsive web interfaces with React and TypeScript, low-code with Mendix and basic Java skills.',
     },
-    tech: ['React 18/19', 'TypeScript', 'Java 21', 'Spring Boot 3', 'PostgreSQL'],
-    stat: { label: 'Tech Stack', value: 'Fullstack' },
+    tech: ['React 18/19', 'TypeScript', 'Mendix', 'Java (Grundlagen)', 'SQL'],
+    stat: { label: 'Fokus', value: 'Web' },
   },
   {
     kategorie: '02 / FRONTEND & INTERAKTION',
-    titel: 'Reaktive Komponenten, 60 FPS Physik.',
+    titel: 'Reaktive Komponenten, flüssige Bewegung.',
     kursiv: 'Komponenten,',
-    akzent: 'Physik.',
+    akzent: 'Bewegung.',
     untertitel: 'CLIENT RUNTIME & USER EXPERIENCE',
     beschreibung: {
-      de: 'Elegante, barrierefreie Interfaces mit Matter.js-Physik, Framer Motion Scroll-Animationen und strikter Barrierefreiheit (WCAG 2.1).',
-      en: 'Accessible, elegant interfaces powered by Matter.js physics, Framer Motion scroll mechanics and strict WCAG 2.1 conformance.',
+      de: 'Responsive Oberflächen mit React, Framer Motion Animationen und Three.js-Effekten.',
+      en: 'Responsive interfaces with React, Framer Motion animations and Three.js effects.',
     },
-    tech: ['Matter.js', 'Framer Motion', 'Tailwind CSS', 'A11y 95+'],
-    stat: { label: 'Framerate', value: '60 FPS' },
+    tech: ['React', 'Framer Motion', 'Tailwind CSS', 'Three.js'],
+    stat: { label: 'Layout', value: 'Responsive' },
   },
   {
-    kategorie: '03 / BACKEND & SCHNITTSTELLEN',
-    titel: 'Solide Schichten, saubere APIs.',
-    kursiv: 'Schichten,',
-    akzent: 'APIs.',
-    untertitel: 'REST-SERVICES & DATENBANKEN // JAVA',
+    kategorie: '03 / JAVA & DATEN',
+    titel: 'Daten sicher, Block für Block.',
+    kursiv: 'sicher,',
+    akzent: 'Block.',
+    untertitel: 'DATENIMPORTE & DATENBANKEN // PRAKTIKUM',
     beschreibung: {
-      de: 'Typisierte REST-Schnittstellen, relationale Datenmodelle und saubere Service-Schichten mit Spring Data JPA, DTOs und SQL-Abfragen.',
-      en: 'Type-safe REST APIs, relational schemas and clean service layers with Spring Data JPA, DTOs and SQL queries.',
+      de: 'Im Praktikum habe ich einen Datenimport in Blöcke aufgeteilt und Java Actions nach vorhandenem Muster angepasst. Dazu kommen Datenmodelle und SQL.',
+      en: 'During my internship I split a data import into batches and adapted Java actions from an existing pattern, alongside data models and SQL.',
     },
-    tech: ['Java 21', 'Spring Boot', 'PostgreSQL', 'REST-APIs', 'Clean Code'],
-    stat: { label: 'Architektur', value: 'Clean Code' },
+    tech: ['Java (Grundlagen)', 'Mendix', 'MariaDB', 'PostgreSQL'],
+    stat: { label: 'Java', value: 'Grundlagen' },
   },
   {
     kategorie: '04 / FLAGSHIP CASE STUDY',
@@ -65,13 +65,13 @@ const STAGE_CONTENT = [
     titel: 'Bereit für anspruchsvolle Systeme.',
     kursiv: 'Bereit',
     akzent: 'Systeme.',
-    untertitel: 'FIAE UMSCHULUNG // DEVELOPER FOR HIRE',
+    untertitel: 'FIAE UMSCHULUNG // VERFÜGBAR AB 02/2027',
     beschreibung: {
-      de: 'Semir Borogovac — Fachinformatiker für Anwendungsentwicklung. Verfügbar für Vollzeit- und Junior-Entwickler-Positionen mit Fokus auf Fullstack & Java.',
-      en: 'Semir Borogovac — Software Developer (FIAE). Available for Fullstack & Java engineering positions.',
+      de: 'Semir Borogovac, angehender Fachinformatiker für Anwendungsentwicklung. Verfügbar ab 1. Februar 2027 für Junior-Positionen in Vollzeit.',
+      en: 'Semir Borogovac, application developer in training. Available for full-time junior positions from February 2027.',
     },
-    tech: ['Fullstack', 'Java & Spring Boot', 'React & Web', 'Limburg a.d. Lahn / Remote'],
-    stat: { label: 'Verfügbarkeit', value: 'Sofort' },
+    tech: ['React & Web', 'Mendix', 'Java (Grundlagen)', 'Limburg a.d. Lahn'],
+    stat: { label: 'Verfügbar', value: 'ab 02/2027' },
   },
 ];
 
@@ -361,21 +361,21 @@ export const CineHero: React.FC = () => {
         <div className="flex w-max animate-[laufband_28s_linear_infinite] gap-8 font-mono-code text-[10px] tracking-[0.2em] text-text-3 uppercase">
           <span>[REACT_19_TYPESCRIPT]</span>
           <span>•</span>
-          <span>[JAVA_21_SPRING_BOOT_3]</span>
+          <span>[MENDIX_STUDIO_PRO]</span>
           <span>•</span>
-          <span>[POSTGRESQL_RELATIONAL_ACID]</span>
+          <span>[JAVA_GRUNDLAGEN]</span>
           <span>•</span>
-          <span>[SPRING_DATA_JPA_SERVICES]</span>
+          <span>[MARIADB_POSTGRESQL]</span>
           <span>•</span>
-          <span>[SIMPLY_SWITCH_PRODUCTION_RELEASE]</span>
+          <span>[SIMPLY_SWITCH_LIVE]</span>
           <span>•</span>
-          <span>[MATTER_JS_60FPS_PHYSICS]</span>
+          <span>[THREE_JS]</span>
           <span>•</span>
-          <span>[RESTFUL_API_ARCHITECTURE]</span>
+          <span>[TAILWIND_CSS]</span>
           <span>•</span>
           <span>[REACT_19_TYPESCRIPT]</span>
           <span>•</span>
-          <span>[JAVA_21_SPRING_BOOT_3]</span>
+          <span>[MENDIX_STUDIO_PRO]</span>
         </div>
       </div>
     </section>

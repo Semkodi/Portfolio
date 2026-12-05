@@ -35,18 +35,18 @@ const TERMINAL_KARTEN: TerminalKarte[] = [
   },
   {
     id: 'backend',
-    datei: '02_backend_engine.sh',
-    befehl: 'spring-boot:run --stack=backend',
-    tag: 'JAVA_CLUSTER',
+    datei: '02_java_praktikum.sh',
+    befehl: 'praktikum --thema=datenimport',
+    tag: 'JAVA_GRUNDLAGEN',
     beschreibung: {
-      de: 'Robuste Backend-Services und saubere relationale Datenmodelle.',
-      en: 'Robust enterprise backend services and relational schemas.',
+      de: 'Aus dem Praktikum: Datenimport in Blöcken.',
+      en: 'From my internship: batched data import.',
     },
     ausgaben: [
-      { text: 'Java 21 LTS Runtime [ACTIVE]', farbe: '#27c93f', icon: true },
-      { text: 'Spring Data JPA & Hibernate Mapping', farbe: '#f5ebe0', icon: true },
-      { text: 'PostgreSQL Tabellen & ACID Transaktionen', farbe: '#ff9a3c', icon: true },
-      { text: 'Typisierte REST APIs [PORT: 8080 READY]', farbe: '#d4a373' },
+      { text: 'Verarbeitung in Blöcke aufgeteilt', farbe: '#27c93f', icon: true },
+      { text: 'Java Actions nach vorhandenem Muster angepasst', farbe: '#f5ebe0', icon: true },
+      { text: 'Eigene Datenbanktransaktion je Block', farbe: '#ff9a3c', icon: true },
+      { text: 'Java: Grundkenntnisse', farbe: '#d4a373' },
     ],
   },
   {
@@ -55,14 +55,14 @@ const TERMINAL_KARTEN: TerminalKarte[] = [
     befehl: 'candidate --info --name=Semir_Borogovac',
     tag: 'IHK_KOBLENZ',
     beschreibung: {
-      de: 'Geprüfte Fachinformatiker-Umschulung mit echten Projekten.',
-      en: 'Certified software developer apprenticeship with real live systems.',
+      de: 'Umschulung mit Praktikum, IHK-Abschluss voraussichtlich Januar 2027.',
+      en: 'Retraining with internship, IHK degree expected January 2027.',
     },
     ausgaben: [
       { text: 'Umschulung: FIAE Anwendungsentwicklung', farbe: '#27c93f', icon: true },
       { text: 'Zuständige Kammer: IHK Koblenz (Januar 2027)', farbe: '#f5ebe0', icon: true },
       { text: 'Praxis: simply-switch.de live ausgeliefert', farbe: '#ff9a3c', icon: true },
-      { text: 'Status: [READY] Bereit für Junior / Vollzeit', farbe: '#27c93f' },
+      { text: 'Status: Verfügbar ab 1. Februar 2027', farbe: '#27c93f' },
     ],
   },
 ];
@@ -186,10 +186,10 @@ export const Profil: React.FC = () => {
                 <p>
                   Am liebsten arbeite ich an der{' '}
                   <span className="text-signal font-medium">
-                    Schnittstelle zwischen Backend und Oberfläche
+                    Schnittstelle zwischen Daten und Oberfläche
                   </span>
-                  : Saubere Datenmodelle in PostgreSQL entwerfen, Berechnungen in robusten Java-Services kapseln und
-                  das Ergebnis in einer verständlichen React-UI sichtbar machen.
+                  : Datenmodelle verständlich entwerfen, Abläufe sauber umsetzen und
+                  das Ergebnis in einer klaren Oberfläche sichtbar machen.
                 </p>
               </div>
             ) : (
@@ -201,15 +201,15 @@ export const Profil: React.FC = () => {
                 </div>
                 <div className="rounded border border-linie bg-raum-2/80 p-2.5">
                   <span className="text-signal font-bold">[02] Datenmodell zuerst:</span>
-                  <p className="mt-0.5 text-text-3">PostgreSQL-Tabellen & Java-Services nach SOLID.</p>
+                  <p className="mt-0.5 text-text-3">Tabellen und Beziehungen vor der Oberfläche.</p>
                 </div>
                 <div className="rounded border border-linie bg-raum-2/80 p-2.5">
-                  <span className="text-signal font-bold">[03] REST Schnittstellen:</span>
-                  <p className="mt-0.5 text-text-3">Typisierte Endpunkte mit verständlichem JSON.</p>
+                  <span className="text-signal font-bold">[03] Fehler eingrenzen:</span>
+                  <p className="mt-0.5 text-text-3">Datenfluss Schritt für Schritt prüfen.</p>
                 </div>
                 <div className="rounded border border-linie bg-raum-2/80 p-2.5">
                   <span className="text-signal font-bold">[04] Intuitive UI:</span>
-                  <p className="mt-0.5 text-text-3">Barrierefreie, responsive React-Oberflächen.</p>
+                  <p className="mt-0.5 text-text-3">Verständliche, responsive Oberflächen.</p>
                 </div>
               </div>
             )}
@@ -249,7 +249,7 @@ export const Profil: React.FC = () => {
               {/* Foto mit Hover-Farbwechsel */}
               <div className="relative mt-2.5 overflow-hidden rounded border border-linie/60 bg-raum-3">
                 <img
-                  src="/profile.jpg"
+                  src="profile.jpg"
                   alt={profil.name}
                   loading="lazy"
                   className="w-full object-cover transition-all duration-500 filter grayscale group-hover:grayscale-0 group-hover:scale-[1.02]"
@@ -266,7 +266,7 @@ export const Profil: React.FC = () => {
                 <div>
                   <h3 className="text-base font-bold tracking-tight text-text">{profil.name}</h3>
                   <p className="font-mono-code text-[10px] text-text-3">
-                    Fullstack & Backend Entwickler
+                    Angehender Anwendungsentwickler
                   </p>
                 </div>
                 <span className="font-mono-code text-[10px] text-signal">2027</span>
@@ -279,7 +279,7 @@ export const Profil: React.FC = () => {
                   <span className="relative inline-flex h-2 w-2 rounded-full bg-signal" />
                 </span>
                 <span className="font-mono-code text-[9.5px] font-semibold tracking-wide uppercase text-text">
-                  STATUS: VERFÜGBAR FÜR JUNIOR / VOLLZEIT
+                  VERFÜGBAR AB 02/2027
                 </span>
               </div>
             </motion.div>
