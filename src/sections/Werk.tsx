@@ -42,11 +42,11 @@ export const Werk: React.FC = () => {
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between border-b border-linie pb-4 gap-2">
           <div className="flex items-center gap-2 font-mono-code text-[11px] sm:text-[12px] text-signal font-semibold uppercase tracking-[0.15em] sm:tracking-[0.2em]">
             <FolderGit2 className="h-4 w-4 shrink-0" />
-            <span>{sprache === 'de' ? 'WEITERE SYSTEME & OPEN-SOURCE REPOSITORIES' : 'MORE SYSTEMS & OPEN-SOURCE REPOSITORIES'}</span>
+            <span>{sprache === 'de' ? 'WEITERE PROJEKTE & REPOSITORIES' : 'MORE PROJECTS & REPOSITORIES'}</span>
           </div>
           <div className="flex items-center gap-2">
             <span className="font-mono-code text-[10.5px] sm:text-[11px] text-text-3">
-              {weitere.length} {sprache === 'de' ? 'SYSTEME ONLINE' : 'SYSTEMS ONLINE'}
+              {weitere.length} {sprache === 'de' ? 'PROJEKTE' : 'PROJECTS'}
             </span>
           </div>
         </div>

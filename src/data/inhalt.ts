@@ -204,6 +204,41 @@ export const projekte: Projekt[] = [
     ],
   },
   {
+    id: 'schadensmeldung-api',
+    kategorie: 'java',
+    badge: 'JAVA · LERNPROJEKT',
+    titel: 'Schadensmeldung-API',
+    github: 'https://github.com/Semkodi/schadensmeldung-api',
+    untertitel: {
+      de: 'Java 21, Spring Boot & CSV-Import in Blöcken',
+      en: 'Java 21, Spring Boot & batched CSV import',
+    },
+    beschreibung: {
+      de: 'Kleines Lernprojekt: eine REST-API zum Erfassen von Versicherungsschäden, angelehnt an den Schadensmelder einer Makler-Website. Dort ist sie nicht im Einsatz, alle Daten sind erfunden.',
+      en: 'A small learning project: a REST API for recording insurance claims, inspired by the claims wizard of a broker website. It is not used there, and all data is made up.',
+    },
+    architektur: {
+      de: 'Controller, Service und Repository mit Spring Boot, Spring Data JPA und H2-Datenbank. Der Import speichert jeden Block in einer eigenen Transaktion.',
+      en: 'Controller, service and repository with Spring Boot, Spring Data JPA and an H2 database. The import stores each batch in its own transaction.',
+    },
+    highlights: {
+      de: [
+        'Schäden anlegen, auflisten und nach Status filtern',
+        'Eingabeprüfung für Pflichtfelder, E-Mail und Datum',
+        'CSV-Import in 500er-Blöcken mit eigener Transaktion',
+        'JUnit-Tests für Statuswechsel, Import und API',
+      ],
+      en: [
+        'Create, list and filter claims by status',
+        'Input validation for required fields, email and date',
+        'CSV import in batches of 500, one transaction each',
+        'JUnit tests for status changes, import and API',
+      ],
+    },
+    tags: ['Java 21', 'Spring Boot', 'Spring Data JPA', 'H2', 'JUnit'],
+    farbe: '#e0a35c',
+  },
+  {
     id: 'mendix-thm',
     kategorie: 'lowcode',
     badge: 'ENTERPRISE LOW-CODE',

@@ -9,6 +9,7 @@ Angehender Fachinformatiker für Anwendungsentwicklung (IHK-Abschluss voraussich
 - React und TypeScript, eigene Webprojekte
 - Mendix aus dem Betriebspraktikum an der THM Wetzlar
 - Java-Grundkenntnisse, unter anderem Java Actions in Mendix
+- Lernprojekt [Schadensmeldung-API](https://github.com/Semkodi/schadensmeldung-api) mit Spring Boot
 - Datenbanken: MariaDB und PostgreSQL
 
 ## Technik
