@@ -129,30 +129,24 @@ export function ArchitectureStackScroll({ lang }: { lang: Lang }) {
         <div className="relative z-10 mx-auto grid w-full max-w-[1200px] grid-cols-1 items-center gap-10 lg:grid-cols-[0.88fr_1.12fr]">
           {/* Left editorial copy */}
           <div>
-            <p className="inline-flex items-center gap-2 rounded-full border border-[#ffbe36]/40 bg-[#ffbe36]/10 px-3 py-1 font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-[#ffbe36]">
-              3D Scroll · Architektur
-            </p>
-            <h2 className="mt-4 text-[clamp(2rem,3.8vw,3.1rem)] font-medium leading-[1.08] tracking-[-0.04em] text-[#f1f5ff]">
-              {lang === 'de' ? 'Jede Schicht ' : 'Every layer '}
-              <em className="font-serif-italic text-[#ffbe36]">
-                {lang === 'de' ? 'sauber getrennt.' : 'clearly built.'}
-              </em>
+            <h2 className="text-[clamp(2rem,3.8vw,3.1rem)] font-semibold leading-[1.08] tracking-[-0.035em] text-[#f1f5ff]">
+              {lang === 'de' ? 'Architektur in sechs Schichten.' : 'Architecture in six layers.'}
             </h2>
-            <p className="mt-4 max-w-md text-sm leading-relaxed text-[#b8c7e6] sm:text-base">
+            <p className="mt-4 max-w-md text-sm leading-relaxed text-[#98acd4] sm:text-base">
               {lang === 'de'
-                ? 'Scrolle nach unten — mein Fullstack-Stack öffnet sich in 3D-Tiefe in 6 klar getrennte Ebenen von der Oberfläche bis zu Docker & CI.'
-                : 'Scroll down — my fullstack architecture explodes into 6 focused 3D layers from UI down to Docker & CI.'}
+                ? 'Scrolle nach unten — jede Schicht trennt sich in 3D-Tiefe und zeigt, wie Frontend, API, Validierung, KI-Logik, Datenbank und CI zusammenspielen.'
+                : 'Scroll down — each layer separates in 3D depth to show how UI, API, validation, AI logic, persistence, and CI fit together.'}
             </p>
 
             {/* Progress indicator */}
-            <div className="mt-6 flex items-center gap-3">
-              <div className="h-1.5 w-36 overflow-hidden rounded-full bg-white/15">
+            <div className="mt-7 flex items-center gap-3">
+              <div className="h-[2px] w-36 overflow-hidden rounded-full bg-white/15">
                 <div
-                  className="h-full rounded-full bg-gradient-to-r from-[#4f8dff] to-[#ffbe36] transition-[width] duration-150"
+                  className="h-full rounded-full bg-[#3b82f6] transition-[width] duration-150"
                   style={{ width: `${Math.round(explode * 100)}%` }}
                 />
               </div>
-              <span className="font-mono text-xs font-semibold text-[#dce6ff]">
+              <span className="font-mono text-xs tabular-nums text-[#98acd4]">
                 {Math.round(explode * 100)}%
               </span>
             </div>

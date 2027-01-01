@@ -1,6 +1,6 @@
 @import "tailwindcss";
 
-/* First rule: lock deep midnight navy immediately so the page can never flash white */
+/* First rule: lock deep midnight navy immediately */
 html,
 body {
   background: #050918 !important;
@@ -11,17 +11,13 @@ body {
   color-scheme: dark;
   --bg: #050918;
   --surface: #0a1230;
-  --surface-2: #0f1b45;
   --text: #f1f5ff;
   --muted: #98acd4;
-  --stat: #dce6ff;
-  --accent: #4f8dff;
+  --accent: #3b82f6;
   --accent-deep: #1e5adb;
   --gold: #ffbe36;
-  --border: rgba(148, 178, 255, 0.22);
-  --border-soft: rgba(148, 178, 255, 0.14);
+  --rule: rgba(148, 178, 255, 0.16);
   --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --font-serif: "Instrument Serif", "Times New Roman", Times, serif;
 }
 
 @layer base {
@@ -55,74 +51,48 @@ body {
   }
 }
 
-.font-serif-italic {
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-weight: 400;
-}
-
-/* Subtle atmospheric grain */
-.grain {
-  pointer-events: none;
-  position: fixed;
-  inset: 0;
-  z-index: 100;
-  opacity: 0.032;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-}
-
-/* Floating glass dock navbar */
+/* Minimal floating glass dock navbar */
 .glass-dock {
-  background: rgba(7, 13, 36, 0.72);
-  border: 1px solid rgba(148, 178, 255, 0.24);
-  backdrop-filter: blur(20px) saturate(140%);
-  -webkit-backdrop-filter: blur(20px) saturate(140%);
-  box-shadow:
-    0 12px 36px -14px rgba(0, 0, 0, 0.75),
-    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  background: rgba(6, 11, 30, 0.78);
+  border: 1px solid rgba(148, 178, 255, 0.2);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  box-shadow: 0 12px 32px -16px rgba(0, 0, 0, 0.7);
 }
 
 .dock-link {
-  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  height: 36px;
-  padding: 0 15px;
+  height: 34px;
+  padding: 0 14px;
   border-radius: 999px;
-  color: rgba(220, 230, 255, 0.78);
+  color: rgba(214, 226, 255, 0.76);
   font-size: 13px;
   font-weight: 500;
-  letter-spacing: -0.01em;
   white-space: nowrap;
-  transition: color 0.22s ease, background 0.22s ease;
+  transition: color 0.2s ease, background 0.2s ease;
 }
 
 .dock-link:hover {
   color: #ffffff;
-  background: rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.07);
 }
 
 .dock-link.is-active {
   color: #ffffff;
-  background: linear-gradient(135deg, rgba(30, 90, 219, 0.78), rgba(79, 141, 255, 0.48));
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.25),
-    0 4px 14px -4px rgba(30, 90, 219, 0.7);
+  background: #1e5adb;
 }
 
-/* Brand buttons: royal blue solid & midnight glass ghost */
+/* Clean, honest buttons (no fake shimmer gimmicks) */
 .btn-solid,
 .btn-ghost {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
-  height: 42px;
-  padding: 0 18px;
+  height: 44px;
+  padding: 0 20px;
   border-radius: 8px;
   font-size: 13.5px;
   font-weight: 600;
@@ -130,159 +100,29 @@ body {
   line-height: 1;
   white-space: nowrap;
   cursor: pointer;
-  transition: background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease, color 0.3s ease, transform 0.2s ease;
-}
-
-.btn-solid::after,
-.btn-ghost::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    115deg,
-    transparent 20%,
-    rgba(255, 255, 255, 0.32) 48%,
-    transparent 76%
-  );
-  transform: translateX(-130%);
-  transition: transform 0.65s ease;
-  pointer-events: none;
-}
-
-.btn-solid:hover::after,
-.btn-ghost:hover::after {
-  transform: translateX(130%);
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.18s ease;
 }
 
 .btn-solid {
-  background: linear-gradient(135deg, #2563eb 0%, #1e5adb 55%, #1644b0 100%);
+  background: #1e5adb;
   color: #ffffff;
-  border: 1px solid rgba(147, 197, 253, 0.55);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 8px 24px -8px rgba(30, 90, 219, 0.65);
+  border: 1px solid rgba(147, 197, 253, 0.35);
 }
 
 .btn-solid:hover {
-  background: linear-gradient(135deg, #3b82f6 0%, #2563eb 55%, #1e5adb 100%);
-  border-color: rgba(255, 255, 255, 0.75);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.45),
-    0 0 28px rgba(79, 141, 255, 0.5);
+  background: #2563eb;
   transform: translateY(-1px);
 }
 
 .btn-ghost {
-  background: linear-gradient(
-    135deg,
-    rgba(30, 58, 138, 0.32),
-    rgba(5, 9, 24, 0.72) 55%,
-    rgba(79, 141, 255, 0.14)
-  );
-  color: #eef3ff;
-  border: 1px solid rgba(148, 178, 255, 0.38);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  background: transparent;
+  color: #e6eeff;
+  border: 1px solid rgba(148, 178, 255, 0.28);
 }
 
 .btn-ghost:hover {
-  background: linear-gradient(
-    135deg,
-    rgba(30, 90, 219, 0.38),
-    rgba(11, 21, 77, 0.76) 55%,
-    rgba(79, 141, 255, 0.22)
-  );
-  border-color: rgba(255, 190, 54, 0.65);
-  box-shadow: 0 0 22px rgba(79, 141, 255, 0.24);
-}
-
-.hero-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 9px 16px;
-  border-radius: 999px;
-  background: linear-gradient(90deg, rgba(30, 90, 219, 0.36) 0%, rgba(11, 21, 77, 0.85) 60%, rgba(5, 9, 24, 0.9) 100%);
-  border: 1px solid rgba(148, 178, 255, 0.32);
-  color: #eef3ff;
-  font-size: 12.5px;
-  font-weight: 500;
-  letter-spacing: -0.01em;
-}
-
-.glass-panel {
-  background: linear-gradient(
-    180deg,
-    rgba(15, 27, 69, 0.56) 0%,
-    rgba(7, 13, 36, 0.72) 100%
-  );
-  border: 1px solid rgba(148, 178, 255, 0.18);
-  transition: border-color 0.3s ease, transform 0.3s ease, background 0.3s ease;
-}
-
-.glass-panel:hover {
-  border-color: rgba(79, 141, 255, 0.45);
-}
-
-/* Entrance choreography */
-.appear {
-  opacity: 1;
-  animation-duration: 1.05s;
-  animation-fill-mode: both;
-  animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
-  animation-delay: var(--d, 0.08s);
-}
-
-.appear--scale { animation-name: in-scale; }
-.appear--soft { animation-name: in-soft; }
-.appear--mask { animation-name: in-mask; }
-.appear--pop { animation-name: in-pop; }
-.appear--btn { animation-name: in-btn; }
-.appear--side { animation-name: in-side; }
-.appear--stat { animation-name: in-stat; }
-
-@keyframes in-scale {
-  from { opacity: 0; transform: scale(0.88); }
-  to { opacity: 1; transform: none; }
-}
-
-@keyframes in-soft {
-  from { opacity: 0; transform: translateY(14px); }
-  to { opacity: 1; transform: none; }
-}
-
-@keyframes in-mask {
-  from { opacity: 0; transform: translateY(40%); }
-  to { opacity: 1; transform: none; }
-}
-
-@keyframes in-pop {
-  0% { opacity: 0; transform: scale(0.9); }
-  70% { opacity: 1; transform: scale(1.03); }
-  100% { opacity: 1; transform: scale(1); }
-}
-
-@keyframes in-btn {
-  from { opacity: 0; transform: translateY(18px) scale(0.94); }
-  to { opacity: 1; transform: none; }
-}
-
-@keyframes in-side {
-  from { opacity: 0; transform: translateX(22px); }
-  to { opacity: 1; transform: none; }
-}
-
-@keyframes in-stat {
-  from { opacity: 0; transform: translateY(20px); }
-  to { opacity: 1; transform: none; }
-}
-
-@keyframes in-em {
-  from { opacity: 0.35; filter: blur(4px); }
-  to { opacity: 1; filter: none; }
-}
-
-.hero-em {
-  animation: in-em 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.72s both;
+  background: rgba(30, 90, 219, 0.16);
+  border-color: rgba(148, 178, 255, 0.55);
 }
 
 @media (prefers-reduced-motion: reduce) {
