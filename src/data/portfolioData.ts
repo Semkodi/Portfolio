@@ -113,11 +113,37 @@ export interface ProjectItem {
 
 export const PROJECTS: ProjectItem[] = [
   {
+    id: 'simply-switch',
+    title: 'simply switch',
+    tag: { de: 'Hauptprojekt · InsurTech Live', en: 'Main Project · InsurTech Live' },
+    category: 'web',
+    featured: true,
+    year: '2026',
+    summary: {
+      de: 'Live-Webplattform für einen unabhängigen Versicherungsmakler (Privatkunden, Selbstständige & Beamte) mit digitalem Beratungsansatz, 4-Schritte-Schadensmelder und modernem Markenauftritt.',
+      en: 'Live web platform for an independent German insurance broker featuring digital advisory flows, 4-step claim reporting, and responsive brand architecture.',
+    },
+    highlights: {
+      de: [
+        'Produktiv im Einsatz unter simply-switch.de',
+        'Strukturierte Kundenführung für PKV, Beihilfe & Sachversicherungen',
+        'Basis für die KI-Automatisierungs-Pipeline PolicySwitch AI',
+      ],
+      en: [
+        'Running live in production at simply-switch.de',
+        'Structured user journeys for PKV, civil servants & personal lines',
+        'Real-world foundation behind the PolicySwitch AI automation pipeline',
+      ],
+    },
+    stack: ['React', 'TypeScript', 'Tailwind CSS', 'Vite', 'Zustand'],
+    repoUrl: 'https://github.com/Semkodi/versicherung',
+    liveUrl: 'https://simply-switch.de',
+  },
+  {
     id: 'policyswitch-ai',
     title: 'PolicySwitch AI',
-    tag: { de: 'Flagship · KI-Automatisierung', en: 'Flagship · AI Automation' },
+    tag: { de: 'KI-Automatisierung · Erweiterung', en: 'AI Automation · Extension' },
     category: 'ai-backend',
-    featured: true,
     year: '2027',
     summary: {
       de: 'End-to-End Policen-Analyse & Wechsel-Automatisierung für Versicherungsmakler (inspiriert von simply-switch.de). PDF-Ingestion, DSGVO-PII-Schwärzung, Schema-validierte KI-Extraktion, deterministische Kündigungsfrist-Ampel, Human-in-the-Loop-Review und revisionssicheres Audit-Log.',
@@ -138,30 +164,6 @@ export const PROJECTS: ProjectItem[] = [
     stack: ['Next.js 15', 'TypeScript', 'Zod', 'Prisma', 'SQLite', 'Vitest', 'Docker', 'CI'],
     repoUrl: 'https://github.com/Semkodi/policyswitch-ai',
     showcaseUrl: './policyswitch-showcase.html',
-  },
-  {
-    id: 'simply-switch',
-    title: 'simply switch',
-    tag: { de: 'Produktiv · InsurTech Plattform', en: 'Production · InsurTech Platform' },
-    category: 'web',
-    year: '2026',
-    summary: {
-      de: 'Live-Webplattform für einen unabhängigen Versicherungsmakler (Privatkunden, Selbstständige & Beamte) mit digitalem Beratungsansatz, 4-Schritte-Schadensmelder und modernem Markenauftritt.',
-      en: 'Live web platform for an independent German insurance broker featuring digital advisory flows, 4-step claim reporting, and responsive brand architecture.',
-    },
-    highlights: {
-      de: [
-        'Produktiv im Einsatz unter simply-switch.de',
-        'Strukturierte Kundenführung für PKV, Beihilfe & Sachversicherungen',
-      ],
-      en: [
-        'Running live in production at simply-switch.de',
-        'Structured user journeys for PKV, civil servants & personal lines',
-      ],
-    },
-    stack: ['React', 'TypeScript', 'Tailwind CSS', 'Vite', 'Zustand'],
-    repoUrl: 'https://github.com/Semkodi/versicherung',
-    liveUrl: 'https://simply-switch.de',
   },
   {
     id: 'schadensmeldung-api',

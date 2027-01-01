@@ -240,7 +240,7 @@ export default function Anwendung() {
   };
 
   return (
-    <div className="relative min-h-screen bg-black text-white">
+    <div className="relative min-h-screen bg-[#050918] text-[#f1f5ff]">
       <div className="grain" aria-hidden="true" />
 
       {/* =================================================================
@@ -261,7 +261,7 @@ export default function Anwendung() {
             className="absolute inset-0"
             style={{
               background:
-                'radial-gradient(ellipse 80% 60% at 50% 68%, rgba(0,0,0,0.62) 0%, rgba(0,0,0,0.22) 60%, rgba(0,0,0,0.45) 100%), linear-gradient(180deg, rgba(0,0,0,0.5) 0%, rgba(0,0,0,0.24) 36%, rgba(0,0,0,0.78) 72%, #000000 100%)',
+                'radial-gradient(ellipse 85% 65% at 50% 35%, rgba(30,90,219,0.28) 0%, rgba(11,21,77,0.48) 52%, rgba(5,9,24,0.88) 100%), linear-gradient(180deg, rgba(2,10,57,0.58) 0%, rgba(5,9,24,0.28) 38%, rgba(5,9,24,0.84) 76%, #050918 100%)',
             }}
           />
         </div>
@@ -398,7 +398,7 @@ export default function Anwendung() {
                 style={{ ['--d' as string]: '0.42s' }}
               >
                 {HERO_COPY.line1Before[lang]}
-                <em className="font-serif-italic hero-em text-[1.1em] tracking-[-0.025em] text-[#d4d4d4]">
+                <em className="font-serif-italic hero-em text-[1.1em] tracking-[-0.025em] text-[#ffbe36]">
                   {HERO_COPY.line1Accent[lang]}
                 </em>
                 {HERO_COPY.line1After[lang]}
@@ -415,7 +415,7 @@ export default function Anwendung() {
           </h1>
 
           <p
-            className="appear appear--soft mt-5 max-w-[540px] text-[15px] leading-[1.6] tracking-[-0.015em] text-[#c4c4c4] sm:text-[16.5px]"
+            className="appear appear--soft mt-5 max-w-[540px] text-[15px] leading-[1.6] tracking-[-0.015em] text-[#b8c7e6] sm:text-[16.5px]"
             style={{ ['--d' as string]: '0.82s' }}
           >
             {HERO_COPY.lede[lang]}

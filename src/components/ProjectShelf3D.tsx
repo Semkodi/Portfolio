@@ -10,28 +10,28 @@ import {
 import type { Lang, ProjectItem } from '../data/portfolioData';
 
 const COVER_ACCENTS: Record<string, { bg: string; accent: string; code: string }> = {
-  'policyswitch-ai': {
-    bg: 'linear-gradient(160deg, #060e2e 0%, #0d1d54 55%, #1e5adb 100%)',
-    accent: '#ffbe36',
-    code: '01 · AI',
-  },
   'simply-switch': {
-    bg: 'linear-gradient(160deg, #07142b 0%, #102a5c 60%, #1e5adb 100%)',
+    bg: 'linear-gradient(155deg, #020a39 0%, #0b1e66 52%, #1e5adb 100%)',
+    accent: '#ffbe36',
+    code: '01 · LIVE',
+  },
+  'policyswitch-ai': {
+    bg: 'linear-gradient(155deg, #061033 0%, #102a6e 58%, #2563eb 100%)',
     accent: '#93c5fd',
-    code: '02 · LIVE',
+    code: '02 · AI',
   },
   'schadensmeldung-api': {
-    bg: 'linear-gradient(160deg, #1b1108 0%, #3d210b 60%, #b45309 100%)',
-    accent: '#fcd34d',
+    bg: 'linear-gradient(155deg, #08122f 0%, #132559 60%, #1d4ed8 100%)',
+    accent: '#ffbe36',
     code: '03 · JAVA',
   },
   'ibv-engelhardt': {
-    bg: 'linear-gradient(160deg, #0c1718 0%, #123438 60%, #0f766e 100%)',
-    accent: '#5eead4',
+    bg: 'linear-gradient(155deg, #050d26 0%, #112454 60%, #1e40af 100%)',
+    accent: '#7dd3fc',
     code: '04 · B2B',
   },
   'bepo-fensterbau': {
-    bg: 'linear-gradient(160deg, #16161d 0%, #2b2b3d 60%, #525270 100%)',
+    bg: 'linear-gradient(155deg, #09112b 0%, #16244f 60%, #2b4482 100%)',
     accent: '#e2e8f0',
     code: '05 · WEB',
   },
