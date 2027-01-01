@@ -215,13 +215,6 @@ export default function Anwendung() {
                 {item.label[lang]}
               </a>
             ))}
-            <a
-              href="./policyswitch-showcase.html"
-              className="dock-link text-[#ffbe36] hover:text-[#ffd166]"
-            >
-              <Play className="mr-1.5 h-3 w-3 fill-current" />
-              3D-Demo
-            </a>
           </nav>
 
           <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
@@ -291,14 +284,6 @@ export default function Anwendung() {
                 {item.label[lang]}
               </a>
             ))}
-            <a
-              href="./policyswitch-showcase.html"
-              onClick={() => setMenuOpen(false)}
-              className="btn-ghost !h-12 w-full max-w-xs !rounded-full !border-[#ffbe36]/45 !text-[#ffbe36]"
-            >
-              <Play className="h-3.5 w-3.5 fill-current" />
-              3D-Demo öffnen
-            </a>
             <a
               href="#kontakt"
               onClick={() => setMenuOpen(false)}
