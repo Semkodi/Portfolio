@@ -163,6 +163,7 @@ export default function Anwendung() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [filter, setFilter] = useState<'all' | 'ai-backend' | 'web'>('all');
   const [projectView, setProjectView] = useState<'shelf' | 'grid'>('shelf');
+  const [activeSection, setActiveSection] = useState<string>('top');
   const [copied, setCopied] = useState(false);
   const [localTime, setLocalTime] = useState('');
   const [formState, setFormState] = useState({ name: '', email: '', message: '' });
@@ -211,6 +212,24 @@ export default function Anwendung() {
       document.body.style.overflow = '';
     };
   }, [menuOpen]);
+
+  useEffect(() => {
+    const ids = ['top', 'projekte', 'skills', 'ueber', 'werdegang', 'kontakt'];
+    const onScroll = () => {
+      const marker = window.scrollY + window.innerHeight * 0.35;
+      let current = 'top';
+      for (const id of ids) {
+        const el = document.getElementById(id);
+        if (el && el.offsetTop <= marker) {
+          current = id;
+        }
+      }
+      setActiveSection(current);
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   const filteredProjects = useMemo(() => {
     if (filter === 'all') return PROJECTS;
@@ -277,80 +296,89 @@ export default function Anwendung() {
           />
         )}
 
-        {/* Header: 3-column grid */}
-        <header className="relative z-50 mx-auto grid w-full max-w-[1440px] grid-cols-[1fr_auto] items-center gap-3 px-4 pt-5 pb-3 md:grid-cols-[1fr_auto_1fr] md:px-10 md:pt-6">
-          <a
-            href="#top"
-            aria-label={PROFILE.name}
-            className="appear appear--scale inline-flex items-center gap-2.5 justify-self-start text-[15.5px] font-semibold tracking-[-0.03em] text-white"
-            style={{ ['--d' as string]: '0.08s' }}
-          >
-            <BrandMark />
-            <span>
-              Semir<span className="font-normal text-[#9a9a9a]">.dev</span>
-            </span>
-          </a>
-
-          {/* Desktop liquid-metal nav pills */}
-          <nav
-            id="site-nav"
-            aria-label="Primary"
-            className="hidden items-center gap-2 justify-self-center md:flex"
-          >
-            {NAV_ITEMS.map((item, idx) => (
-              <a
-                key={item.id}
-                href={`#${item.id}`}
-                className={`nav-pill appear ${idx % 2 === 0 ? 'appear--scale' : 'appear--soft'}`}
-                style={{ ['--d' as string]: `${0.16 + idx * 0.1}s` }}
-              >
-                {item.label[lang]}
-              </a>
-            ))}
-          </nav>
-
-          {/* Right actions */}
-          <div
-            className="appear appear--scale flex items-center gap-2 justify-self-end"
-            style={{ ['--d' as string]: '0.34s' }}
-          >
-            <button
-              type="button"
-              onClick={() => setLang(lang === 'de' ? 'en' : 'de')}
-              aria-label="Sprache wechseln"
-              className="btn-ghost !h-10 !px-3 text-xs uppercase tracking-wider"
+        {/* Floating fixed glass dock navbar */}
+        <header className="fixed inset-x-0 top-3 z-50 px-3 sm:top-4 sm:px-6">
+          <div className="glass-dock mx-auto flex max-w-[1160px] items-center justify-between gap-2 rounded-full px-3 py-2 sm:px-4">
+            <a
+              href="#top"
+              aria-label={PROFILE.name}
+              className="inline-flex shrink-0 items-center gap-2 pl-1 text-[15px] font-semibold tracking-[-0.03em] text-white"
             >
-              {lang === 'de' ? 'EN' : 'DE'}
-            </button>
-            <a href="#kontakt" className="btn-solid hidden !h-10 sm:inline-flex">
-              {HERO_COPY.ctaHeader[lang]}
-            </a>
-            <button
-              type="button"
-              onClick={() => setMenuOpen((o) => !o)}
-              aria-controls="mobile-nav"
-              aria-expanded={menuOpen}
-              aria-label={menuOpen ? 'Menü schließen' : 'Menü öffnen'}
-              className="grid h-10 w-10 place-items-center rounded-md border border-white/20 bg-black/60 md:hidden"
-            >
-              <span className="flex flex-col gap-[5px]">
-                <span
-                  className={`block h-[1.5px] w-4 rounded bg-white transition-transform duration-200 ${
-                    menuOpen ? 'translate-y-[6.5px] rotate-45' : ''
-                  }`}
-                />
-                <span
-                  className={`block h-[1.5px] w-4 rounded bg-white transition-opacity duration-200 ${
-                    menuOpen ? 'opacity-0' : ''
-                  }`}
-                />
-                <span
-                  className={`block h-[1.5px] w-4 rounded bg-white transition-transform duration-200 ${
-                    menuOpen ? '-translate-y-[6.5px] -rotate-45' : ''
-                  }`}
-                />
+              <span className="flex h-8 w-8 items-center justify-center rounded-full bg-gradient-to-br from-[#1e5adb] to-[#0b154d] text-[#ffbe36] ring-1 ring-white/20">
+                <BrandMark />
               </span>
-            </button>
+              <span className="hidden sm:inline">
+                Semir<span className="font-normal text-[#98acd4]">.dev</span>
+              </span>
+            </a>
+
+            {/* Desktop segmented pill links */}
+            <nav
+              id="site-nav"
+              aria-label="Primary"
+              className="hidden items-center gap-1 rounded-full bg-[#050918]/50 p-1 ring-1 ring-white/10 md:flex"
+            >
+              {NAV_ITEMS.map((item) => (
+                <a
+                  key={item.id}
+                  href={`#${item.id}`}
+                  className={`dock-link ${activeSection === item.id ? 'is-active' : ''}`}
+                >
+                  {item.label[lang]}
+                </a>
+              ))}
+              <a
+                href="./policyswitch-showcase.html"
+                className="dock-link !text-[#ffbe36] hover:!bg-[#ffbe36]/15"
+              >
+                <Play className="mr-1.5 h-3 w-3 fill-current" />
+                3D-Scroll
+              </a>
+            </nav>
+
+            {/* Right actions */}
+            <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
+              <button
+                type="button"
+                onClick={() => setLang(lang === 'de' ? 'en' : 'de')}
+                aria-label="Sprache wechseln"
+                className="inline-flex h-9 items-center justify-center rounded-full border border-white/15 bg-white/5 px-3 text-[11px] font-semibold uppercase tracking-wider text-[#dce6ff] transition hover:border-white/35 hover:text-white"
+              >
+                {lang === 'de' ? 'EN' : 'DE'}
+              </button>
+              <a
+                href="#kontakt"
+                className="btn-solid hidden !h-9 !rounded-full !px-4 !text-xs sm:inline-flex"
+              >
+                {HERO_COPY.ctaHeader[lang]}
+              </a>
+              <button
+                type="button"
+                onClick={() => setMenuOpen((o) => !o)}
+                aria-controls="mobile-nav"
+                aria-expanded={menuOpen}
+                aria-label={menuOpen ? 'Menü schließen' : 'Menü öffnen'}
+                className="grid h-9 w-9 place-items-center rounded-full border border-white/20 bg-white/5 md:hidden"
+              >
+                <span className="flex flex-col gap-[4.5px]">
+                  <span
+                    className={`block h-[1.5px] w-4 rounded bg-white transition-transform duration-200 ${
+                      menuOpen ? 'translate-y-[6px] rotate-45' : ''
+                    }`}
+                  />
+                  <span
+                    className={`block h-[1.5px] w-4 rounded bg-white transition-opacity duration-200 ${
+                      menuOpen ? 'opacity-0' : ''
+                    }`}
+                  />
+                  <span
+                    className={`block h-[1.5px] w-4 rounded bg-white transition-transform duration-200 ${
+                      menuOpen ? '-translate-y-[6px] -rotate-45' : ''
+                    }`}
+                  />
+                </span>
+              </button>
+            </div>
           </div>
         </header>
 
@@ -366,15 +394,23 @@ export default function Anwendung() {
                 key={item.id}
                 href={`#${item.id}`}
                 onClick={() => setMenuOpen(false)}
-                className="nav-pill !h-14 w-full max-w-sm !rounded-[10px] !text-[18px]"
+                className="btn-ghost !h-13 w-full max-w-sm !rounded-full !text-[16px]"
               >
                 {item.label[lang]}
               </a>
             ))}
             <a
+              href="./policyswitch-showcase.html"
+              onClick={() => setMenuOpen(false)}
+              className="btn-ghost !h-13 w-full max-w-sm !rounded-full !border-[#ffbe36]/50 !text-[16px] !text-[#ffbe36]"
+            >
+              <Play className="h-4 w-4 fill-current" />
+              3D-Scroll Demo
+            </a>
+            <a
               href="#kontakt"
               onClick={() => setMenuOpen(false)}
-              className="btn-solid !h-14 w-full max-w-sm !rounded-[10px] !text-[16px]"
+              className="btn-solid !h-13 w-full max-w-sm !rounded-full !text-[16px]"
             >
               {HERO_COPY.ctaSecondary[lang]}
             </a>

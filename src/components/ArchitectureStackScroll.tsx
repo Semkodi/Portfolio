@@ -114,35 +114,45 @@ export function ArchitectureStackScroll({ lang }: { lang: Lang }) {
   }, []);
 
   return (
-    <div ref={trackRef} className="relative h-[220vh]">
-      <div className="sticky top-0 flex min-h-[100dvh] items-center overflow-hidden px-5 py-16 md:px-10">
-        <div className="mx-auto grid w-full max-w-[1200px] grid-cols-1 items-center gap-12 lg:grid-cols-[0.9fr_1.1fr]">
+    <div ref={trackRef} className="relative h-[240vh]">
+      <div className="sticky top-0 flex min-h-[100dvh] items-center overflow-hidden px-5 pt-24 pb-12 md:px-10">
+        {/* Ambient radial glow behind the 3D stack */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute right-[8%] top-1/2 h-[420px] w-[420px] -translate-y-1/2 rounded-full opacity-45 blur-3xl"
+          style={{
+            background:
+              'radial-gradient(circle, rgba(30,90,219,0.55) 0%, rgba(255,190,54,0.16) 48%, transparent 72%)',
+          }}
+        />
+
+        <div className="relative z-10 mx-auto grid w-full max-w-[1200px] grid-cols-1 items-center gap-10 lg:grid-cols-[0.88fr_1.12fr]">
           {/* Left editorial copy */}
           <div>
-            <p className="text-xs font-medium uppercase tracking-[0.2em] text-[#9a9a9a]">
-              {lang === 'de' ? '03 · Architektur-Schichten' : '03 · Exploded Architecture'}
+            <p className="inline-flex items-center gap-2 rounded-full border border-[#ffbe36]/40 bg-[#ffbe36]/10 px-3 py-1 font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-[#ffbe36]">
+              3D Scroll · Architektur
             </p>
-            <h2 className="mt-3 text-[clamp(2rem,3.8vw,3.1rem)] font-medium leading-[1.08] tracking-[-0.04em] text-white">
+            <h2 className="mt-4 text-[clamp(2rem,3.8vw,3.1rem)] font-medium leading-[1.08] tracking-[-0.04em] text-[#f1f5ff]">
               {lang === 'de' ? 'Jede Schicht ' : 'Every layer '}
-              <em className="font-serif-italic text-[#9a9a9a]">
+              <em className="font-serif-italic text-[#ffbe36]">
                 {lang === 'de' ? 'sauber getrennt.' : 'clearly built.'}
               </em>
             </h2>
-            <p className="mt-4 max-w-md text-sm leading-relaxed text-[#9a9a9a] sm:text-base">
+            <p className="mt-4 max-w-md text-sm leading-relaxed text-[#b8c7e6] sm:text-base">
               {lang === 'de'
-                ? 'Scrolle weiter — mein typischer Fullstack-Stack öffnet sich in 6 klar verantwortete Ebenen von der UI bis zu Docker & CI.'
-                : 'Keep scrolling — my production stack separates into 6 focused layers from the UI down to Docker & CI.'}
+                ? 'Scrolle nach unten — mein Fullstack-Stack öffnet sich in 3D-Tiefe in 6 klar getrennte Ebenen von der Oberfläche bis zu Docker & CI.'
+                : 'Scroll down — my fullstack architecture explodes into 6 focused 3D layers from UI down to Docker & CI.'}
             </p>
 
             {/* Progress indicator */}
             <div className="mt-6 flex items-center gap-3">
-              <div className="h-1 w-32 overflow-hidden rounded-full bg-white/15">
+              <div className="h-1.5 w-36 overflow-hidden rounded-full bg-white/15">
                 <div
-                  className="h-full rounded-full bg-white transition-[width] duration-150"
+                  className="h-full rounded-full bg-gradient-to-r from-[#4f8dff] to-[#ffbe36] transition-[width] duration-150"
                   style={{ width: `${Math.round(explode * 100)}%` }}
                 />
               </div>
-              <span className="font-mono text-xs text-[#9a9a9a]">
+              <span className="font-mono text-xs font-semibold text-[#dce6ff]">
                 {Math.round(explode * 100)}%
               </span>
             </div>
@@ -150,34 +160,35 @@ export function ArchitectureStackScroll({ lang }: { lang: Lang }) {
 
           {/* Right 3D Exploded Layer Stack */}
           <div
-            style={{ perspective: '1300px' }}
-            className="relative flex min-h-[420px] items-center justify-center sm:min-h-[500px]"
+            style={{ perspective: '1100px' }}
+            className="relative flex min-h-[430px] items-center justify-center sm:min-h-[520px]"
           >
             <div
               style={{ transformStyle: 'preserve-3d' }}
-              className="relative h-[380px] w-full max-w-[500px] sm:h-[440px]"
+              className="relative h-[400px] w-full max-w-[540px] sm:h-[460px]"
             >
               {LAYERS.map((layer, i) => {
                 const center = (LAYERS.length - 1) / 2;
                 const offset = i - center;
-                const gap = typeof window !== 'undefined' && window.innerWidth < 640 ? 52 : 68;
-                const y = offset * (10 + explode * gap);
-                const z = -i * 10 + explode * 18;
-                const rotX = 18 - explode * 10;
+                const gap = typeof window !== 'undefined' && window.innerWidth < 640 ? 58 : 74;
+                const y = offset * (14 + explode * gap);
+                const z = (LAYERS.length - i) * 14 * explode;
+                const rotX = 28 - explode * 18;
+                const rotY = -12 + explode * 8;
 
                 return (
                   <div
                     key={layer.id}
                     style={{
-                      transform: `translate(-50%, -50%) translate3d(0, ${y}px, ${z}px) rotateX(${rotX}deg)`,
+                      transform: `translate(-50%, -50%) translate3d(0, ${y}px, ${z}px) rotateX(${rotX}deg) rotateY(${rotY}deg)`,
                       zIndex: LAYERS.length - i,
                       transition: 'transform 0.14s linear',
                     }}
-                    className={`absolute left-1/2 top-1/2 flex w-[92%] items-center justify-between gap-4 rounded-xl border bg-gradient-to-r px-4 py-3 backdrop-blur-md shadow-[0_18px_38px_-18px_rgba(0,0,0,0.85)] sm:w-full sm:px-5 sm:py-3.5 ${layer.tint} ${layer.border}`}
+                    className={`absolute left-1/2 top-1/2 flex w-[94%] items-center justify-between gap-4 rounded-2xl border bg-gradient-to-r px-4 py-3.5 backdrop-blur-xl shadow-[0_24px_48px_-20px_rgba(0,0,0,0.9),inset_0_1px_0_rgba(255,255,255,0.18)] sm:w-full sm:px-5 sm:py-4 ${layer.tint} ${layer.border}`}
                   >
                     <div className="min-w-0">
                       <div className="flex items-center gap-2">
-                        <span className="font-mono text-[10px] font-semibold text-white/70">
+                        <span className="font-mono text-[11px] font-bold text-[#ffbe36]">
                           {layer.id}
                         </span>
                         <h3 className="truncate text-sm font-semibold text-white sm:text-base">
@@ -185,13 +196,13 @@ export function ArchitectureStackScroll({ lang }: { lang: Lang }) {
                         </h3>
                       </div>
                       <p
-                        className="mt-0.5 text-[11px] leading-snug text-white/75"
-                        style={{ opacity: 0.35 + explode * 0.65 }}
+                        className="mt-1 text-[11px] leading-snug text-[#dce6ff]/85"
+                        style={{ opacity: 0.45 + explode * 0.55 }}
                       >
                         {layer.desc[lang]}
                       </p>
                     </div>
-                    <span className="hidden shrink-0 rounded-md border border-white/15 bg-black/50 px-2.5 py-1 font-mono text-[10px] text-white/85 sm:inline-block">
+                    <span className="hidden shrink-0 rounded-lg border border-white/20 bg-[#050918]/75 px-2.5 py-1 font-mono text-[10px] font-medium text-[#dce6ff] sm:inline-block">
                       {layer.tech.split(' · ')[0]}
                     </span>
                   </div>
