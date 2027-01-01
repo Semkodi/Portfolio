@@ -108,6 +108,7 @@ export interface ProjectItem {
   stack: string[];
   repoUrl: string;
   liveUrl?: string;
+  showcaseUrl?: string;
 }
 
 export const PROJECTS: ProjectItem[] = [
@@ -136,6 +137,7 @@ export const PROJECTS: ProjectItem[] = [
     },
     stack: ['Next.js 15', 'TypeScript', 'Zod', 'Prisma', 'SQLite', 'Vitest', 'Docker', 'CI'],
     repoUrl: 'https://github.com/Semkodi/policyswitch-ai',
+    showcaseUrl: './policyswitch-showcase.html',
   },
   {
     id: 'simply-switch',

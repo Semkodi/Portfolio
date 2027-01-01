@@ -8,8 +8,12 @@ import {
   Github,
   Mail,
   MapPin,
+  Play,
   Send,
 } from 'lucide-react';
+import { ArchitectureStackScroll } from './components/ArchitectureStackScroll';
+import { ParticleLogoHero } from './components/ParticleLogoHero';
+import { ProjectShelf3D } from './components/ProjectShelf3D';
 import {
   CAREER,
   HERO_COPY,
@@ -158,6 +162,7 @@ export default function Anwendung() {
   const [lang, setLang] = useState<Lang>('de');
   const [menuOpen, setMenuOpen] = useState(false);
   const [filter, setFilter] = useState<'all' | 'ai-backend' | 'web'>('all');
+  const [projectView, setProjectView] = useState<'shelf' | 'grid'>('shelf');
   const [copied, setCopied] = useState(false);
   const [localTime, setLocalTime] = useState('');
   const [formState, setFormState] = useState({ name: '', email: '', message: '' });
@@ -260,6 +265,9 @@ export default function Anwendung() {
             }}
           />
         </div>
+
+        {/* Cursor-reactive AXON-inspired particle wordmark */}
+        <ParticleLogoHero word="SEMKODI" />
 
         {/* Mobile menu backdrop */}
         {menuOpen && (
@@ -518,137 +526,170 @@ export default function Anwendung() {
             </h2>
           </div>
 
-          <div className="flex flex-wrap gap-2">
-            {(
-              [
-                ['all', lang === 'de' ? 'Alle' : 'All'],
-                ['ai-backend', lang === 'de' ? 'KI & Backend' : 'AI & Backend'],
-                ['web', lang === 'de' ? 'Web & Plattformen' : 'Web & Platforms'],
-              ] as const
-            ).map(([key, label]) => (
-              <button
-                key={key}
-                type="button"
-                onClick={() => setFilter(key)}
-                className={
-                  filter === key
-                    ? 'btn-solid !h-9 !px-4 !text-xs'
-                    : 'btn-ghost !h-9 !px-4 !text-xs'
-                }
-              >
-                {label}
-              </button>
-            ))}
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={() => setProjectView('shelf')}
+              className={
+                projectView === 'shelf'
+                  ? 'btn-solid !h-9 !px-4 !text-xs'
+                  : 'btn-ghost !h-9 !px-4 !text-xs'
+              }
+            >
+              {lang === 'de' ? '3D-Regal' : '3D Shelf'}
+            </button>
+            <button
+              type="button"
+              onClick={() => setProjectView('grid')}
+              className={
+                projectView === 'grid'
+                  ? 'btn-solid !h-9 !px-4 !text-xs'
+                  : 'btn-ghost !h-9 !px-4 !text-xs'
+              }
+            >
+              {lang === 'de' ? 'Alle Karten' : 'Grid'}
+            </button>
           </div>
         </div>
 
-        <div className="mt-12 grid grid-cols-1 gap-5 md:grid-cols-2">
-          {filteredProjects.map((project) => (
-            <article
-              key={project.id}
-              className={`glass-panel flex flex-col justify-between rounded-2xl p-6 sm:p-8 ${
-                project.featured ? 'md:col-span-2 bg-gradient-to-br from-white/[0.06] via-white/[0.02] to-transparent' : ''
-              }`}
-            >
-              <div>
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="rounded-full border border-white/15 bg-white/5 px-3 py-1 text-[11px] font-medium text-[#d8d8d8]">
-                    {project.tag[lang]}
-                  </span>
-                  <span className="font-mono text-xs text-[#737373]">{project.year}</span>
-                </div>
+        {projectView === 'shelf' ? (
+          <div className="mt-8">
+            <ProjectShelf3D projects={PROJECTS} lang={lang} />
+          </div>
+        ) : (
+          <>
+            <div className="mt-6 flex flex-wrap gap-2">
+              {(
+                [
+                  ['all', lang === 'de' ? 'Alle' : 'All'],
+                  ['ai-backend', lang === 'de' ? 'KI & Backend' : 'AI & Backend'],
+                  ['web', lang === 'de' ? 'Web & Plattformen' : 'Web & Platforms'],
+                ] as const
+              ).map(([key, label]) => (
+                <button
+                  key={key}
+                  type="button"
+                  onClick={() => setFilter(key)}
+                  className={
+                    filter === key
+                      ? 'btn-solid !h-9 !px-4 !text-xs'
+                      : 'btn-ghost !h-9 !px-4 !text-xs'
+                  }
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
 
-                <h3 className="mt-5 text-2xl font-medium tracking-[-0.03em] text-white sm:text-3xl">
-                  {project.title}
+            <div className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-2">
+              {filteredProjects.map((project) => (
+                <article
+                  key={project.id}
+                  className={`glass-panel flex flex-col justify-between rounded-2xl p-6 sm:p-8 ${
+                    project.featured ? 'md:col-span-2 bg-gradient-to-br from-white/[0.06] via-white/[0.02] to-transparent' : ''
+                  }`}
+                >
+                  <div>
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <span className="rounded-full border border-white/15 bg-white/5 px-3 py-1 text-[11px] font-medium text-[#d8d8d8]">
+                        {project.tag[lang]}
+                      </span>
+                      <span className="font-mono text-xs text-[#737373]">{project.year}</span>
+                    </div>
+
+                    <h3 className="mt-5 text-2xl font-medium tracking-[-0.03em] text-white sm:text-3xl">
+                      {project.title}
+                    </h3>
+
+                    <p className="mt-3 max-w-3xl text-sm leading-relaxed text-[#9a9a9a] sm:text-[15px]">
+                      {project.summary[lang]}
+                    </p>
+
+                    <ul className="mt-5 space-y-2 text-xs text-[#d8d8d8] sm:text-sm">
+                      {project.highlights[lang].map((line) => (
+                        <li key={line} className="flex items-start gap-2.5">
+                          <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-white/70" />
+                          <span>{line}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <div className="mt-7 flex flex-col gap-4 border-t border-white/10 pt-5 sm:flex-row sm:items-center sm:justify-between">
+                    <div className="flex flex-wrap gap-1.5">
+                      {project.stack.map((tech) => (
+                        <span
+                          key={tech}
+                          className="rounded-md border border-white/10 bg-black/60 px-2.5 py-1 font-mono text-[11px] text-[#b8b8b8]"
+                        >
+                          {tech}
+                        </span>
+                      ))}
+                    </div>
+
+                    <div className="flex shrink-0 flex-wrap items-center gap-2">
+                      {project.showcaseUrl && (
+                        <a
+                          href={project.showcaseUrl}
+                          className="btn-ghost !h-9 !border-[#ffbe36]/50 !px-3.5 !text-xs !text-[#ffbe36]"
+                        >
+                          <Play className="h-3.5 w-3.5 fill-current" />
+                          Scroll-Demo
+                        </a>
+                      )}
+                      {project.liveUrl && (
+                        <a
+                          href={project.liveUrl}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="btn-solid !h-9 !px-3.5 !text-xs"
+                        >
+                          Live
+                          <ExternalLink className="h-3.5 w-3.5" />
+                        </a>
+                      )}
+                      <a
+                        href={project.repoUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="btn-ghost !h-9 !px-3.5 !text-xs"
+                      >
+                        <Github className="h-3.5 w-3.5" />
+                        GitHub
+                      </a>
+                    </div>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </>
+        )}
+      </section>
+
+      {/* =================================================================
+          SECTION 3: EXPLODED ARCHITECTURE STACK (Emberbun-inspired scroll)
+          ================================================================= */}
+      <section id="skills" className="border-t border-white/10">
+        <ArchitectureStackScroll lang={lang} />
+
+        <div className="mx-auto max-w-[1200px] px-5 pb-24 md:px-10 md:pb-32">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {SKILL_GROUPS.map((group) => (
+              <div key={group.title.de} className="glass-panel rounded-2xl p-6">
+                <h3 className="text-base font-medium tracking-[-0.02em] text-white">
+                  {group.title[lang]}
                 </h3>
-
-                <p className="mt-3 max-w-3xl text-sm leading-relaxed text-[#9a9a9a] sm:text-[15px]">
-                  {project.summary[lang]}
-                </p>
-
-                <ul className="mt-5 space-y-2 text-xs text-[#d8d8d8] sm:text-sm">
-                  {project.highlights[lang].map((line) => (
-                    <li key={line} className="flex items-start gap-2.5">
-                      <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-white/70" />
-                      <span>{line}</span>
+                <ul className="mt-4 space-y-2.5 text-sm text-[#9a9a9a]">
+                  {group.items.map((item) => (
+                    <li key={item} className="flex items-start gap-2.5">
+                      <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-white/60" />
+                      <span>{item}</span>
                     </li>
                   ))}
                 </ul>
               </div>
-
-              <div className="mt-7 flex flex-col gap-4 border-t border-white/10 pt-5 sm:flex-row sm:items-center sm:justify-between">
-                <div className="flex flex-wrap gap-1.5">
-                  {project.stack.map((tech) => (
-                    <span
-                      key={tech}
-                      className="rounded-md border border-white/10 bg-black/60 px-2.5 py-1 font-mono text-[11px] text-[#b8b8b8]"
-                    >
-                      {tech}
-                    </span>
-                  ))}
-                </div>
-
-                <div className="flex shrink-0 flex-wrap items-center gap-2">
-                  {project.liveUrl && (
-                    <a
-                      href={project.liveUrl}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="btn-solid !h-9 !px-3.5 !text-xs"
-                    >
-                      Live
-                      <ExternalLink className="h-3.5 w-3.5" />
-                    </a>
-                  )}
-                  <a
-                    href={project.repoUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="btn-ghost !h-9 !px-3.5 !text-xs"
-                  >
-                    <Github className="h-3.5 w-3.5" />
-                    GitHub
-                  </a>
-                </div>
-              </div>
-            </article>
-          ))}
-        </div>
-      </section>
-
-      {/* =================================================================
-          SECTION 3: TECH STACK & ARCHITEKTUR
-          ================================================================= */}
-      <section
-        id="skills"
-        className="mx-auto max-w-[1200px] border-t border-white/10 px-5 py-24 md:px-10 md:py-32"
-      >
-        <p className="text-xs font-medium uppercase tracking-[0.2em] text-[#9a9a9a]">
-          {lang === 'de' ? '03 · Tech Stack' : '03 · Tech Stack'}
-        </p>
-        <h2 className="mt-3 text-[clamp(2rem,4vw,3.25rem)] font-medium leading-[1.08] tracking-[-0.04em] text-white">
-          {lang === 'de' ? 'Werkzeuge für ' : 'Tools built for '}
-          <em className="font-serif-italic text-[#9a9a9a]">
-            {lang === 'de' ? 'Produktionsreife.' : 'production.'}
-          </em>
-        </h2>
-
-        <div className="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {SKILL_GROUPS.map((group) => (
-            <div key={group.title.de} className="glass-panel rounded-2xl p-6">
-              <h3 className="text-base font-medium tracking-[-0.02em] text-white">
-                {group.title[lang]}
-              </h3>
-              <ul className="mt-4 space-y-2.5 text-sm text-[#9a9a9a]">
-                {group.items.map((item) => (
-                  <li key={item} className="flex items-start gap-2.5">
-                    <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-white/60" />
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
+            ))}
+          </div>
         </div>
       </section>
 
